@@ -1,7 +1,8 @@
 <template>
   <!-- Compact "grid view" listing: photo on the left, details on the right -->
   <article
-    class="group relative flex gap-4 rounded-3xl bg-white p-3 shadow-soft ring-1 ring-rosewood/5 transition-all duration-300 hover:shadow-lift hover:ring-rosewood/15 sm:gap-5"
+    class="group relative flex gap-4 rounded-3xl p-3 shadow-soft transition-all duration-300 hover:shadow-lift sm:gap-5"
+    :class="item.featured ? 'featured-card' : 'bg-white ring-1 ring-rosewood/5 hover:ring-rosewood/15'"
   >
     <div class="relative min-h-[132px] w-28 shrink-0 self-stretch overflow-hidden rounded-2xl sm:min-h-[150px] sm:w-48">
       <img
@@ -17,6 +18,7 @@
         <AppIcon name="verified" :size="12" />
         Verified
       </span>
+      <FeaturedMark v-if="item.featured" small class="absolute bottom-2 left-2" />
     </div>
 
     <div class="flex min-w-0 flex-1 flex-col py-1 pr-1">

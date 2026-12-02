@@ -75,8 +75,20 @@
                   role="switch"
                   :aria-checked="!!l.featured"
                   :aria-label="`Feature ${l.name}`"
-                  @click="site.setListingFlag(l, 'featured', !l.featured)"
+                  @click="toggleFeatured(l)"
                 />
+                <button
+                  v-if="l.featured"
+                  type="button"
+                  class="mt-1 block w-full whitespace-nowrap text-[11px] text-charcoal-soft hover:text-rosewood hover:underline"
+                  :title="`Until ${fmtDateTime(l.featuredUntil)} – click to change`"
+                  @click="editFeatured(l)"
+                >
+                  {{ fmtLKR(l.featuredAmount) }} · {{ timeLeft(l) }}
+                </button>
+                <p v-else-if="l.featuredExpired" class="mt-1 whitespace-nowrap text-[11px] text-amber-700" :title="`Ended ${fmtDateTime(l.featuredUntil)}`">
+                  Expired {{ fmtDate(l.featuredUntil) }}
+                </p>
               </td>
               <td class="text-center">
                 <button
@@ -125,7 +137,7 @@ useHead({ title: 'Listings – WeddingDirectory Admin' })
 const route = useRoute()
 const site = useSiteData()
 const actions = useAdminActions()
-const { confirm } = useAdminDialog()
+const { confirm, prompt } = useAdminDialog()
 const { show } = useToast()
 
 const PAGE = 10
@@ -161,6 +173,43 @@ const filtered = computed(() => {
 const paged = computed(() => filtered.value.slice((page.value - 1) * PAGE, page.value * PAGE))
 watch([q, category, source, view], () => (page.value = 1))
 
+// ---- featured placements (paid, time-limited) ----
+const timeLeft = (l) => {
+  const h = (new Date(l.featuredUntil).getTime() - siteDb.now) / 3600000
+  if (h >= 36) return `${Math.round(h / 24)} days left`
+  return h >= 1 ? `${Math.round(h)} h left` : 'under 1 h left'
+}
+const askFeatured = (l, editing = false) => {
+  const days = siteDb.settings.featuredDays || 2
+  return prompt({
+    title: editing ? `Update featured placement` : `Feature ${l.name}?`,
+    message: `Featured listings sit on top of the catalog and search results, highest payment first. When the period ends the listing returns to the normal listings automatically.${editing ? ' The new period starts now.' : ''}`,
+    icon: 'crown',
+    confirmLabel: editing ? 'Save changes' : 'Feature listing',
+    fields: [
+      { key: 'amount', label: 'Amount paid (LKR)', value: editing ? l.featuredAmount : '', min: 0, step: 100, required: true, placeholder: 'e.g. 15000', hint: 'Higher payments are listed first.' },
+      { key: 'days', label: 'Featured period (days)', value: days, min: 1, max: 365, required: true, hint: `Default: ${days} day${days === 1 ? '' : 's'} (Settings).` }
+    ]
+  })
+}
+const toggleFeatured = async (l) => {
+  if (l.featured) {
+    site.setListingFlag(l, 'featured', false)
+    show(`${l.name} is back in the normal listings.`, { title: 'Featured removed', icon: 'star' })
+    return
+  }
+  const res = await askFeatured(l)
+  if (!res) return
+  site.featureListing(l, res.fields)
+  show(`${l.name} is on top of the catalog for ${res.fields.days} day${res.fields.days === 1 ? '' : 's'}.`, { title: 'Listing featured', icon: 'crown' })
+}
+const editFeatured = async (l) => {
+  const res = await askFeatured(l, true)
+  if (!res) return
+  site.featureListing(l, res.fields)
+  show(`${l.name}: ${fmtLKR(res.fields.amount)} for ${res.fields.days} day${res.fields.days === 1 ? '' : 's'}.`, { title: 'Featured placement updated', icon: 'crown' })
+}
+
 const toggleHidden = async (l) => {
   // Vendor listings are unpublished through their request (with a reason).
   if (l.source === 'vendor') {
@@ -178,8 +227,8 @@ const toggleHidden = async (l) => {
 
 const exportCsv = () =>
   downloadCsv(`listings-${new Date().toISOString().slice(0, 10)}.csv`, [
-    ['ID', 'Name', 'Category', 'Service', 'Location', 'Source', 'Rating', 'Price', 'Featured', 'Verified', 'Hidden'],
-    ...filtered.value.map((l) => [l.id, l.name, categoryLabel(l.categoryKey), l.sub, l.location, l.source, l.rating || '', l.price, !!l.featured, !!l.verified, !!l.hidden])
+    ['ID', 'Name', 'Category', 'Service', 'Location', 'Source', 'Rating', 'Price', 'Featured', 'Featured amount (LKR)', 'Featured until', 'Verified', 'Hidden'],
+    ...filtered.value.map((l) => [l.id, l.name, categoryLabel(l.categoryKey), l.sub, l.location, l.source, l.rating || '', l.price, !!l.featured, l.featuredUntil ? l.featuredAmount : '', l.featuredUntil || '', !!l.verified, !!l.hidden])
   ])
 </script>
 

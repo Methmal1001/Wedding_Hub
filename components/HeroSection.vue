@@ -113,11 +113,14 @@
               :aria-hidden="i !== main.index.value"
             >
               <img
-                :src="s.image"
+                :src="slideSrc(s, i)"
                 :alt="s.alt"
                 class="slide-img h-full w-full object-cover"
                 :class="i % 2 ? 'origin-right' : 'origin-left'"
-                :style="{ objectPosition: s.pos || 'center' }"
+                :style="{ objectPosition: slidePos(s, i) }"
+                data-banner
+                :data-i="i"
+                @error="bannerFailed(i)"
                 :fetchpriority="i === 0 ? 'high' : 'low'"
                 :loading="i === 0 ? 'eager' : 'lazy'"
               >
@@ -144,7 +147,7 @@
                 :aria-current="i === main.index.value"
                 @click="main.go(i)"
               >
-                <img :src="s.image" alt="" class="h-full w-full object-cover" loading="lazy">
+                <img :src="slideSrc(s, i)" alt="" class="h-full w-full object-cover" :style="{ objectPosition: slidePos(s, i) }" loading="lazy">
               </button>
             </div>
           </div>
@@ -276,8 +279,10 @@ const stats = [
 
 const slides = [
   {
+    banner: '/images/banners/004.jpg',
     image: '/images/hero-couple.jpg',
-    alt: 'Bride and groom holding a romantic bouquet',
+    alt: 'Couple holding hands in a field at sunset',
+    bannerPos: '58% center',
     pos: '30% center',
     eyebrow: 'Make your dream wedding a reality',
     title: 'Everything You Need',
@@ -289,8 +294,10 @@ const slides = [
     secondary: { label: 'Discover Venues', scroll: 'venues' }
   },
   {
+    banner: '/images/banners/M001.jpg',
     image: '/images/categories/venues.jpg',
-    alt: 'Elegant wedding reception hall',
+    alt: 'Couple on a palm-lined Sri Lankan beach at sunset',
+    bannerPos: '52% center',
     eyebrow: '240+ venues across the island',
     title: 'Say “I do” somewhere',
     titleB: '',
@@ -306,8 +313,10 @@ const slides = [
     ]
   },
   {
+    banner: '/images/banners/M003.jpg',
     image: '/images/categories/photography.jpg',
-    alt: 'Wedding photographer capturing a couple',
+    alt: 'Groom placing the ring on the bride’s finger',
+    bannerPos: '50% center',
     eyebrow: 'Photography & videography',
     title: 'Every glance, every',
     titleB: 'tear,',
@@ -323,8 +332,10 @@ const slides = [
     ]
   },
   {
+    banner: '/images/banners/M007.jpg',
     image: '/images/categories/beauty.jpg',
-    alt: 'Bride getting her make-up done',
+    alt: 'Bride in a red silk saree and groom with lotus garlands',
+    bannerPos: '52% 30%',
     pos: 'center 30%',
     eyebrow: 'Bridal beauty & attire',
     title: 'Look and feel',
@@ -341,6 +352,19 @@ const slides = [
     ]
   }
 ]
+
+// Banner photos live in public/images/banners/. If one is missing, that slide
+// falls back to its previous photo instead of showing a broken image.
+const bannerMissing = ref([])
+const bannerFailed = (i) => { if (!bannerMissing.value.includes(i)) bannerMissing.value = [...bannerMissing.value, i] }
+const slideSrc = (s, i) => (s.banner && !bannerMissing.value.includes(i) ? s.banner : s.image)
+const slidePos = (s, i) => (s.banner && !bannerMissing.value.includes(i) ? s.bannerPos || 'center' : s.pos || 'center')
+onMounted(() => {
+  // errors that happened before hydration are not reported, so check each image once
+  document.querySelectorAll('img[data-banner]').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) bannerFailed(Number(img.dataset.i))
+  })
+})
 
 // Wedding rings drifting down the background (fixed values so SSR = client)
 const metals = {

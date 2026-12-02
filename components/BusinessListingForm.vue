@@ -293,6 +293,45 @@
                   </li>
                 </TransitionGroup>
               </div>
+
+              <!-- Short video clips (Silver & Gold plans) -->
+              <div>
+                <div class="flex items-end justify-between gap-3">
+                  <p class="field-legend">Video clips <span class="font-normal normal-case tracking-normal text-charcoal-soft">(optional)</span></p>
+                  <p v-if="videoLimit" class="text-xs text-charcoal-soft">{{ f.videos.length }} / {{ videoLimit }} · {{ planObj.name }} plan</p>
+                </div>
+                <div v-if="!videoLimit" class="mt-2.5 flex items-start gap-3 rounded-2xl bg-rosebg/60 p-4 text-sm leading-relaxed text-body ring-1 ring-line">
+                  <AppIcon name="video" :size="20" class="mt-0.5 shrink-0 text-rosewood" />
+                  <span>Show couples your work in motion. Short video clips are included in the <strong class="text-foreground">Silver</strong> ({{ VIDEO_LIMITS.silver }} clips) and <strong class="text-foreground">Gold</strong> ({{ VIDEO_LIMITS.gold }} clips) plans – choose your plan in the next step.</span>
+                </div>
+                <template v-else>
+                  <label class="drop-zone mt-2.5" :class="{ 'is-full': f.videos.length >= videoLimit }">
+                    <span class="grid h-14 w-14 place-items-center rounded-2xl bg-white text-rosewood shadow-soft">
+                      <AppIcon name="video" :size="24" />
+                    </span>
+                    <span class="mt-3 text-sm font-semibold text-charcoal">
+                      {{ f.videos.length >= videoLimit ? 'Video limit reached' : 'Click to add short video clips' }}
+                    </span>
+                    <span class="mt-1 text-xs text-charcoal-soft">MP4, MOV or WebM · up to {{ VIDEO_MAX_SECONDS }} seconds and {{ VIDEO_MAX_MB }} MB each</span>
+                    <input type="file" accept="video/mp4,video/webm,video/quicktime,video/*" multiple class="sr-only" :disabled="f.videos.length >= videoLimit || busyVideos" @change="onVideos">
+                  </label>
+                  <p v-if="busyVideos" class="mt-2 flex items-center gap-2 text-xs text-charcoal-soft"><span class="spinner !border-rosewood/30 !border-t-rosewood" /> Preparing video…</p>
+
+                  <TransitionGroup v-if="f.videos.length" tag="ul" name="tag" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <li v-for="(v, i) in f.videos" :key="v.id" class="overflow-hidden rounded-2xl bg-white ring-1 ring-rosewood/10">
+                      <div class="relative">
+                        <img :src="v.poster" :alt="`Video ${i + 1}`" class="aspect-video w-full object-cover">
+                        <span class="absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-rosewood shadow"><AppIcon name="play" :size="15" filled class="translate-x-px" /></span>
+                        <span class="absolute bottom-1.5 right-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white">{{ fmtDuration(v.duration) }}</span>
+                        <button type="button" class="photo-btn absolute right-1.5 top-1.5" aria-label="Remove video" @click="f.videos.splice(i, 1)">
+                          <AppIcon name="close" :size="13" />
+                        </button>
+                      </div>
+                      <input v-model="v.title" maxlength="60" class="w-full border-t border-rosewood/10 px-2.5 py-2 text-xs text-charcoal outline-none placeholder:text-charcoal-soft/60 focus:bg-rosebg/40" placeholder="Clip title (optional)" :aria-label="`Title for video ${i + 1}`">
+                    </li>
+                  </TransitionGroup>
+                </template>
+              </div>
             </div>
 
             <!-- 5. Plan & review -->
@@ -410,6 +449,7 @@
 </template>
 
 <script setup>
+import { inspectVideo, saveVideoBlob, fmtDuration } from '~/composables/useVideoStore'
 import { weddingCategories } from '~/data/weddingCategories'
 import { locations } from '~/data/locations'
 import { plans, priceUnits } from '~/data/businessPlans'
@@ -433,6 +473,10 @@ const site = useSiteData()
 const route = useRoute()
 const DESC_MAX = 600
 const PHOTO_LIMITS = { free: 3, silver: 15, gold: 30 }
+// Short video clips: stored in this browser's IndexedDB (composables/useVideoStore.js)
+const VIDEO_LIMITS = { free: 0, silver: 3, gold: 10 }
+const VIDEO_MAX_SECONDS = 60
+const VIDEO_MAX_MB = 50
 
 const steps = [
   { title: 'Business', heading: 'Tell us about your business', hint: 'The basics couples see first.' },
@@ -464,6 +508,7 @@ const blank = () => ({
   instagram: '',
   logo: '',
   photos: [],
+  videos: [],
   agree: false
 })
 const f = reactive(blank())
@@ -473,6 +518,7 @@ const dir = ref('step-next')
 const errors = reactive({})
 const busy = ref(false)
 const busyPhotos = ref(false)
+const busyVideos = ref(false)
 const submitted = ref(null)
 const editing = ref(null) // submission being updated (?edit=WH-XXXX)
 const dragOver = ref(false)
@@ -483,6 +529,7 @@ const categoryObj = computed(() => weddingCategories.find((c) => c.key === f.cat
 const years = Array.from({ length: 60 }, (_, i) => new Date().getFullYear() - i)
 const showCapacity = computed(() => ['venues', 'foods', 'marquee', 'transport'].includes(f.category))
 const photoLimit = computed(() => PHOTO_LIMITS[planModel.value] || 3)
+const videoLimit = computed(() => VIDEO_LIMITS[planModel.value] ?? 0)
 const initials = computed(() =>
   f.businessName
     .replace(/\(.*?\)/g, '')
@@ -512,6 +559,14 @@ watch(photoLimit, (n) => {
   if (f.photos.length > n) {
     f.photos.splice(n)
     show(`The ${planObj.value.name} plan includes up to ${n} photos, so the extra ones were removed.`, { title: 'Photos trimmed', icon: 'image' })
+  }
+})
+
+// If the plan allows fewer video clips, keep the first ones.
+watch(videoLimit, (n) => {
+  if (f.videos.length > n) {
+    f.videos.splice(n)
+    show(n ? `The ${planObj.value.name} plan includes up to ${n} video clips, so the extra ones were removed.` : `Video clips are part of the Silver and Gold plans, so they were removed.`, { title: 'Videos removed', icon: 'video' })
   }
 })
 
@@ -587,6 +642,43 @@ const onDrop = (e) => {
   dragOver.value = false
   if (f.photos.length < photoLimit.value) addPhotos(e.dataTransfer.files)
 }
+// ---- video clips ----
+const addVideos = async (files) => {
+  const room = videoLimit.value - f.videos.length
+  const list = [...files].filter((x) => x.type.startsWith('video/'))
+  if (!list.length) return show('Please choose MP4, MOV or WebM video files.', { title: 'Not a video', icon: 'video' })
+  if (list.length > room) show(`Only ${room} more clip${room === 1 ? '' : 's'} can be added on the ${planObj.value.name} plan.`, { title: 'Video limit', icon: 'video' })
+  busyVideos.value = true
+  for (const file of list.slice(0, room)) {
+    if (file.size > VIDEO_MAX_MB * 1024 * 1024) {
+      show(`${file.name} is larger than ${VIDEO_MAX_MB} MB. Please trim or compress it.`, { title: 'Video too large', icon: 'video' })
+      continue
+    }
+    try {
+      const info = await inspectVideo(file)
+      if (info.duration > VIDEO_MAX_SECONDS + 0.5) {
+        show(`${file.name} is ${fmtDuration(info.duration)} long – clips can be up to ${VIDEO_MAX_SECONDS} seconds.`, { title: 'Video too long', icon: 'video' })
+        continue
+      }
+      const id = `vid-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+      await saveVideoBlob(id, file)
+      f.videos.push({
+        id,
+        title: file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim().slice(0, 60),
+        poster: info.poster,
+        duration: Math.round(info.duration)
+      })
+    } catch {
+      show(`${file.name} could not be read. Please try an MP4 file.`, { title: 'Video not added', icon: 'video' })
+    }
+  }
+  busyVideos.value = false
+}
+const onVideos = (e) => {
+  addVideos(e.target.files)
+  e.target.value = ''
+}
+
 const onLogo = async (e) => {
   const file = e.target.files?.[0]
   e.target.value = ''
@@ -660,7 +752,7 @@ const review = computed(() => [
   { title: 'Business', icon: 'store', lines: [f.businessName, `${categoryObj.value?.name || ''} · ${f.services.join(', ')}`, f.since ? `Since ${f.since}` : ''].filter(Boolean) },
   { title: 'Contact & location', icon: 'pin', lines: [`${f.contactName} · ${f.phone}`, f.email, `${f.address}, ${f.city}`, f.islandWide ? 'Serves island-wide' : f.areas.length ? `Serves ${f.areas.join(', ')}` : ''].filter(Boolean) },
   { title: 'Pricing', icon: 'sparkles', lines: [previewPrice.value, f.offerings.join(' · ')].filter(Boolean) },
-  { title: 'Photos', icon: 'image', lines: [`${f.photos.length} photo${f.photos.length === 1 ? '' : 's'}${f.logo ? ' + logo' : ''}`] }
+  { title: 'Photos', icon: 'image', lines: [`${f.photos.length} photo${f.photos.length === 1 ? '' : 's'}${f.logo ? ' + logo' : ''}${f.videos.length ? ` · ${f.videos.length} video${f.videos.length === 1 ? '' : 's'}` : ''}`] }
 ])
 
 // ---- listing strength ------------------------------------------------------------------------
@@ -794,6 +886,7 @@ const submit = async () => {
     phone: f.phone.trim(),
     price: previewPrice.value,
     photos: f.photos.length,
+    videos: f.videos.length,
     data: JSON.parse(JSON.stringify(data))
   }
   // Goes to Admin → Listing requests

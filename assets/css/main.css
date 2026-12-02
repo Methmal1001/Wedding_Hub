@@ -509,6 +509,29 @@ section[id] {
   .lux-gold::after { animation: none; }
 }
 
+/* Page-top banners (catalog, category, sub-category, listing):
+   on large screens they take the photos' exact 2000 × 624 shape, so the
+   whole photo shows at full sharpness (no zoom, never wider than 2000px). */
+@media (min-width: 1024px) {
+  /* height = width × 624 / 2000; grows only if the text needs more room */
+  .banner-wide > .container-site {
+    min-height: calc(min(100vw, 2000px) * 0.312);
+  }
+}
+/* large screens: tint only behind the text, the rest of the photo stays clear */
+.banner-text-tint {
+  background: linear-gradient(90deg, rgba(64, 36, 51, 0.82) 0%, rgba(64, 36, 51, 0.6) 26%, rgba(64, 36, 51, 0.18) 44%, rgba(64, 36, 51, 0) 54%);
+}
+
+/* Featured (paid) listing cards: warm gold frame + soft champagne glow */
+.featured-card {
+  background: linear-gradient(180deg, #fff8e8 0%, #ffffff 46%);
+  box-shadow: 0 0 0 1.5px rgba(230, 172, 50, 0.75), 0 14px 34px -18px rgba(176, 121, 20, 0.55);
+}
+.featured-card:hover {
+  box-shadow: 0 0 0 2px rgba(214, 152, 38, 0.95), 0 22px 44px -18px rgba(176, 121, 20, 0.6);
+}
+
 /* Cormorant Garamond is a light display face: keep headings at 600 for presence */
 .font-serif.font-semibold,
 .font-heading.font-semibold,

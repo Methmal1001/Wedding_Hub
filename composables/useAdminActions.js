@@ -29,7 +29,7 @@ export const useAdminActions = () => {
       confirmLabel: 'Approve & publish',
       checks: [
         { key: 'verified', label: 'Mark as verified', hint: 'Shows a green tick – contact details have been checked.', value: true },
-        { key: 'featured', label: 'Feature this listing', hint: 'Shown first in search results.', value: s.plan === 'gold' }
+        { key: 'featured', label: 'Feature this listing', hint: `Shown on top of the catalog for ${siteDb.settings.featuredDays || 2} days.`, value: s.plan === 'gold' }
       ]
     })
     if (!res) return false

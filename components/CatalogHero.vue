@@ -1,6 +1,6 @@
 <template>
   <section
-    class="relative isolate overflow-hidden bg-rosewood-900 text-white"
+    class="banner-wide mx-auto w-full max-w-[2000px] relative isolate overflow-hidden bg-rosewood-900 text-white"
     aria-roledescription="carousel"
     aria-label="WeddingDirectory catalog highlights"
     @mouseenter="pause"
@@ -19,19 +19,25 @@
       :aria-hidden="i !== index"
     >
       <img
-        :src="slide.image"
+        :src="bannerAt(i).src"
         alt=""
-        class="catalog-slide-image h-full w-full object-cover"
+        class="h-full w-full object-cover"
+        :style="{ objectPosition: bannerAt(i).pos }"
+        width="2000"
+        height="624"
+        :fetchpriority="i === 0 ? 'high' : 'low'"
         :loading="i === 0 ? 'eager' : 'lazy'"
       >
     </div>
-    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-rosewood-900/90 via-rosewood-900/65 to-rosewood-900/20" />
-    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-rosewood-900/65 to-transparent" />
+    <!-- phones/tablets: full tint so the text reads; large screens: only the text side -->
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-rosewood-900/90 via-rosewood-900/65 to-rosewood-900/20 lg:hidden" />
+    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-rosewood-900/65 to-transparent lg:hidden" />
+    <div aria-hidden="true" class="banner-text-tint absolute inset-0 -z-10 hidden lg:block" />
 
-    <div class="container-site flex min-h-[320px] flex-col justify-center py-10 sm:min-h-[360px] sm:py-12 lg:min-h-[400px]">
+    <div class="container-site flex min-h-[320px] flex-col justify-center py-10 sm:min-h-[360px] sm:py-12 lg:py-8">
       <p class="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light">WeddingDirectory · Sri Lanka</p>
       <Transition name="catalog-copy" mode="out-in">
-        <div :key="index" class="mt-3 max-w-3xl" aria-live="polite">
+        <div :key="index" class="mt-3 max-w-3xl lg:max-w-[44%]" aria-live="polite">
           <h1 class="font-serif text-[2.375rem] font-semibold leading-[1.05] sm:text-[3rem] lg:text-[3.75rem]">
             {{ slides[index]?.title }}
           </h1>
@@ -68,6 +74,8 @@
 </template>
 
 <script setup>
+import { bannerAt } from '~/data/banners'
+
 const INTERVAL = 6000
 const slides = [
   {
@@ -97,13 +105,6 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
 }
 .catalog-slide.is-active {
   opacity: 1;
-}
-.catalog-slide-image {
-  transform: scale(1.04);
-  transition: transform 7s ease-out;
-}
-.catalog-slide.is-active .catalog-slide-image {
-  transform: scale(1.12);
 }
 .hero-arrow {
   @apply grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur transition hover:bg-white hover:text-rosewood-800;
@@ -143,7 +144,6 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
 
 @media (prefers-reduced-motion: reduce) {
   .catalog-slide,
-  .catalog-slide-image,
   .catalog-copy-enter-active,
   .catalog-copy-leave-active {
     transition: none;

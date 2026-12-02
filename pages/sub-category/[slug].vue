@@ -206,7 +206,7 @@
 <script setup>
 import { locations } from '~/data/locations'
 import { liveCatalog } from '~/composables/useSiteData'
-import { filterCatalog, sortOptions, catalogLink, findSubBySlug, normaliseSort } from '~/composables/useCatalog'
+import { filterCatalog, sortOptions, catalogLink, findSubBySlug, normaliseSort, useShuffleSeed } from '~/composables/useCatalog'
 import { subSlides, categoryTagline, relatedSubTiles } from '~/composables/useCategoryPage'
 
 useSplash().finish()
@@ -248,8 +248,10 @@ const view = computed(() => (route.query.view === 'image' ? 'image' : 'grid'))
 const setView = (v) => update({ view: v, page: filters.value.page })
 
 const all = computed(() => liveCatalog().filter((l) => l.categoryKey === category.value.key && l.sub === sub.value))
+// featured listings first, the rest in a fresh random order on each visit
+const seed = useShuffleSeed()
 const results = computed(() =>
-  filterCatalog({ q: filters.value.q, loc: filters.value.loc, category: category.value.key, sub: sub.value, sort: filters.value.sort })
+  filterCatalog({ q: filters.value.q, loc: filters.value.loc, category: category.value.key, sub: sub.value, sort: filters.value.sort, seed: seed.value })
 )
 
 const PAGE_SIZE = 6

@@ -12,6 +12,11 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (nuxtApp.payload.serverRendered) nuxtApp.hook('app:mounted', start)
   else start()
 
+  // Keep "now" fresh so featured listings drop down when their period ends
+  const tick = () => (siteDb.now = Date.now())
+  setInterval(tick, 30 * 1000)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick() })
+
   window.addEventListener('storage', (e) => {
     if (!e.key || !e.key.startsWith('wh:')) return
     if (e.key === 'wh:users' || e.key === 'wh:session') auth.init()

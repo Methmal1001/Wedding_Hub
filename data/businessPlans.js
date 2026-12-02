@@ -31,7 +31,7 @@ export const plans = [
     popular: true,
     features: [
       { text: 'Business listing page', on: true },
-      { text: 'Up to 15 photos', on: true },
+      { text: 'Up to 15 photos & 3 video clips', on: true },
       { text: 'Phone, e-mail & website shown', on: true },
       { text: 'Couples can send enquiries', on: true },
       { text: 'Priority in search results', on: true },

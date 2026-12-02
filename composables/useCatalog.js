@@ -62,21 +62,36 @@ export const normaliseSort = (sort) => {
 // (4.5–5.0 = 5 stars, 3.5–4.4 = 4 stars, …) – the same way stars are shown.
 export const starBand = (rating) => (rating ? Math.min(5, Math.max(1, Math.round(rating))) : 0)
 
-// ---- "Recommended" ranking ----
-// 1. Featured listings (chosen in the admin panel) always come first.
-// 2. Then a trust score: the rating, weighted by how many reviews back it up
-//    (a 4.9 from 200 reviews beats a 5.0 from 3), plus a small boost for
-//    listings the admin team has verified.
-// 3. New listings without reviews yet sit just below well-reviewed ones.
-const PRIOR_RATING = 4.2 // typical rating on the site
-const PRIOR_WEIGHT = 25 // reviews needed before a listing's own rating dominates
-export const recommendedScore = (item) => {
-  const n = item.reviews || 0
-  const trust = item.rating
-    ? (n / (n + PRIOR_WEIGHT)) * item.rating + (PRIOR_WEIGHT / (n + PRIOR_WEIGHT)) * PRIOR_RATING
-    : 3.6
-  return (item.featured ? 100 : 0) + (item.verified ? 0.3 : 0) + trust
+// ---- Ordering ----
+// 1. Featured listings (a paid placement set in the admin panel) always come
+//    first while their featured period runs – highest payment first, then
+//    whoever was featured earliest.
+// 2. "Recommended": every other listing in a random order that changes on
+//    each visit (stable while browsing, so "Load more" never repeats a card).
+// 3. "All ratings" / "N stars": the others by rating instead.
+const byFeatured = (a, b) =>
+  (b.featuredAmount || 0) - (a.featuredAmount || 0) || String(a.featuredFrom || '').localeCompare(String(b.featuredFrom || ''))
+
+// Deterministic shuffle: the same seed gives the same order.
+const mix = (str, seed) => {
+  let h = (2166136261 ^ seed) >>> 0
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619)
+  h ^= h >>> 16
+  h = Math.imul(h, 2246822507)
+  h ^= h >>> 13
+  h = Math.imul(h, 3266489909)
+  return (h ^ (h >>> 16)) >>> 0
 }
+const shuffled = (list, seed) => list.map((x) => [mix(String(x.id), seed), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+
+// A new random order each time a listings page is opened (kept while hydrating).
+export const useShuffleSeed = () => {
+  const fresh = () => Math.floor(Math.random() * 2147483647)
+  const seed = useState('catalog:seed', fresh)
+  if (import.meta.client && !useNuxtApp().isHydrating) seed.value = fresh()
+  return seed
+}
+
 const byRating = (a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0)
 
 const normalise = (s) => (s || '').toString().toLowerCase().trim()
@@ -88,7 +103,7 @@ const haystack = (item) =>
     [item.name, item.owner, categoryName(item.categoryKey), item.categoryKey, item.sub, item.location, item.area].join(' ')
   )
 
-export function filterCatalog({ q = '', loc = '', category = '', sub = '', sort = 'recommended' } = {}) {
+export function filterCatalog({ q = '', loc = '', category = '', sub = '', sort = 'recommended', seed = 0 } = {}) {
   const terms = normalise(q).split(/\s+/).filter((t) => t.length > 1)
 
   const list = liveCatalog().filter((item) => {
@@ -105,12 +120,12 @@ export function filterCatalog({ q = '', loc = '', category = '', sub = '', sort 
   })
 
   const mode = normaliseSort(sort)
-  if (mode === 'recommended') return [...list].sort((a, b) => recommendedScore(b) - recommendedScore(a))
-  // "All ratings": every listing, highest rated first (unrated last)
-  if (mode === 'all') return [...list].sort(byRating)
   // "N stars": only listings in that star band
-  const n = Number(mode.split('-')[1])
-  return list.filter((item) => starBand(item.rating) === n).sort(byRating)
+  const pool = mode.startsWith('stars-') ? list.filter((item) => starBand(item.rating) === Number(mode.split('-')[1])) : list
+  const top = pool.filter((item) => item.featured).sort(byFeatured)
+  const rest = pool.filter((item) => !item.featured)
+  // "All ratings" / "N stars": highest rated first (unrated last)
+  return [...top, ...(mode === 'recommended' ? shuffled(rest, seed) : rest.sort(byRating))]
 }
 
 // URL slug for a sub-category, matching weddingdirectory.lk

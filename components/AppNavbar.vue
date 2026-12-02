@@ -15,8 +15,12 @@
       class="overflow-hidden bg-gradient-to-r from-gold-light via-[#F8F1E6] to-[#D9A5AD] font-medium text-rosewood-900 transition-[height] duration-500"
       :class="scrolled ? 'h-0' : 'h-9'"
     >
-      <div class="container-site flex h-9 items-center justify-between gap-4 text-[11px] tracking-[0.18em]">
-        <p class="truncate uppercase">Sri Lanka's No. 1 Wedding Website</p>
+      <div class="container-site relative flex h-9 items-center justify-between gap-4 text-[11px] tracking-[0.18em]">
+        <p class="truncate uppercase" :class="{ 'hidden xl:block': showCountdown }">Sri Lanka's No. 1 Wedding Website</p>
+        <!-- signed-in couples: live countdown to their wedding day -->
+        <ClientOnly>
+          <TopbarCountdown v-if="showCountdown" class="xl:absolute xl:left-1/2 xl:top-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2" />
+        </ClientOnly>
         <div class="hidden items-center gap-5 uppercase sm:flex">
           <NuxtLink v-if="user" to="/profile" class="topbar-link">
             <AppIcon name="user" :size="14" />
@@ -340,6 +344,8 @@ const { favourites } = useFavourites()
 const auth = useAuth()
 const user = auth.user
 const firstName = computed(() => (user.value?.name || '').split(' ')[0])
+// wedding countdown in the top bar (couples, or anyone who has set a wedding date)
+const showCountdown = computed(() => !!user.value && (!!user.value.weddingDate || user.value.role === 'couple'))
 const userInitials = computed(() =>
   (user.value?.name || '')
     .split(/\s+/)

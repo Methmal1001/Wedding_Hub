@@ -75,12 +75,17 @@
         </div>
       </div>
 
-      <!-- Quick Links: every sub-category -->
+      <!-- Quick Links: every sub-category on larger screens, main categories only on phones -->
       <div class="mt-14 border-t border-white/10 pt-10">
         <h3 class="footer-title">Quick Links</h3>
-        <ul class="mt-5 flex flex-wrap gap-x-1 gap-y-2 text-[13px]">
+        <ul class="mt-5 hidden flex-wrap gap-x-1 gap-y-2 text-[13px] sm:flex">
           <li v-for="link in quickLinks" :key="link.sub" class="flex items-center">
             <NuxtLink :to="catalogLink({ category: link.category, sub: link.sub })" class="quick-link">{{ link.sub }}</NuxtLink>
+          </li>
+        </ul>
+        <ul class="mt-5 flex flex-wrap gap-x-1 gap-y-2 text-[13px] sm:hidden">
+          <li v-for="cat in mainCategories" :key="cat.key" class="flex items-center">
+            <NuxtLink :to="catalogLink({ category: cat.key })" class="quick-link">{{ cat.name }}</NuxtLink>
           </li>
         </ul>
       </div>
@@ -126,6 +131,8 @@ const menu = [
 ]
 
 const quickLinks = weddingCategories.flatMap((c) => c.subcategories.map((sub) => ({ category: c.key, sub })))
+// phones: main categories only
+const mainCategories = weddingCategories.map((c) => ({ key: c.key, name: c.name }))
 
 const follow = (l) => {
   if (l.soon) comingSoon(l.soon)

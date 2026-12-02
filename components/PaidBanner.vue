@@ -2,7 +2,7 @@
   <!-- Rotating paid (sponsored) banner ads -->
   <section
     v-if="ads.length"
-    class="relative isolate overflow-hidden bg-rosewood-900 text-white"
+    class="banner-wide mx-auto w-full max-w-[2000px] relative isolate overflow-hidden bg-rosewood-900 text-white"
     aria-roledescription="carousel"
     aria-label="Sponsored banners"
     @mouseenter="pause"
@@ -20,13 +20,24 @@
       :aria-label="`${i + 1} of ${ads.length}: ${ad.name}`"
       :aria-hidden="i !== index"
     >
-      <img :src="ad.image" alt="" class="slide-img h-full w-full object-cover" :loading="i === 0 ? 'eager' : 'lazy'">
-      <div class="absolute inset-0 bg-gradient-to-r from-rosewood-900/95 via-rosewood-900/70 to-rosewood-900/10" />
+      <img
+        :src="bannerAt(i).src"
+        alt=""
+        class="h-full w-full object-cover"
+        :style="{ objectPosition: bannerAt(i).pos }"
+        width="2000"
+        height="624"
+        :fetchpriority="i === 0 ? 'high' : 'low'"
+        :loading="i === 0 ? 'eager' : 'lazy'"
+      >
+      <!-- phones/tablets: full tint so the text reads; large screens: only the text side -->
+      <div class="absolute inset-0 bg-gradient-to-r from-rosewood-900/95 via-rosewood-900/70 to-rosewood-900/10 lg:hidden" />
+      <div class="banner-text-tint absolute inset-0 hidden lg:block" />
     </div>
 
-    <div class="container-site relative flex min-h-[360px] flex-col justify-center pb-20 pt-10 sm:min-h-[420px] sm:pb-24">
+    <div class="container-site relative flex min-h-[360px] flex-col justify-center pb-20 pt-10 sm:min-h-[420px] sm:pb-24 lg:py-8">
       <!-- All ad texts share one grid cell, so the banner fits the tallest one -->
-      <div class="grid max-w-2xl">
+      <div class="grid max-w-2xl lg:max-w-[46%]">
         <div
           v-for="(ad, i) in ads"
           :key="`c${ad.id}`"
@@ -104,6 +115,7 @@ import { vendors } from '~/data/vendors'
 import { catalog } from '~/data/catalog'
 import { catalogLink } from '~/composables/useCatalog'
 import { listingLink } from '~/composables/useListing'
+import { bannerAt } from '~/data/banners'
 
 const props = defineProps({
   // Ads from this category are shown first.
@@ -134,13 +146,6 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
 }
 .slide.is-active {
   opacity: 1;
-}
-.slide-img {
-  transform: scale(1.03);
-  transition: transform 7s ease-out;
-}
-.slide.is-active .slide-img {
-  transform: scale(1.1);
 }
 .ad-copy {
   opacity: 0;
@@ -179,7 +184,6 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
 }
 @media (prefers-reduced-motion: reduce) {
   .slide,
-  .slide-img,
   .ad-copy {
     transition: none;
   }

@@ -7,6 +7,7 @@
 import { catalog } from '~/data/catalog'
 import { weddingCategories } from '~/data/weddingCategories'
 import { plans, adPlacements } from '~/data/businessPlans'
+import { deleteVideoBlobs } from '~/composables/useVideoStore'
 
 const KEYS = {
   submissions: 'wh:listings-submitted',
@@ -26,7 +27,8 @@ export const DEFAULT_SETTINGS = {
   moderateReviews: true, // reviews wait for approval before they appear
   notifyVendors: true, // send in-site notifications on decisions
   supportEmail: 'hello@weddinghub.lk',
-  reviewSlaDays: 2
+  reviewSlaDays: 2,
+  featuredDays: 2 // how long a featured placement stays on top (testing: 2 days)
 }
 
 export const AD_PRICES = { 'home-featured': 15000, 'listing-banner': 25000, 'category-side': 12000 }
@@ -50,7 +52,9 @@ export const siteDb = reactive({
   activity: [],
   notifications: [],
   enquiries: [],
-  settings: { ...DEFAULT_SETTINGS }
+  settings: { ...DEFAULT_SETTINGS },
+  // current time, ticked by plugins/site.client.js so featured periods expire live
+  now: Date.now()
 })
 
 const readLS = (key) => {
@@ -103,6 +107,7 @@ export const loadSiteData = () => {
     ...s
   }))
   if (!readLS(SEED_KEY)) seedDemoData()
+  migrateFeatured()
   siteDb.loaded = true
 }
 
@@ -153,14 +158,53 @@ export const submissionToListing = (s) => {
       since: d.since ? Number(d.since) : null,
       capacity: d.capacity ? `Up to ${d.capacity} guests` : '',
       offerings: d.offerings || [],
-      areas: d.islandWide ? ['Island-wide'] : d.areas || []
+      areas: d.islandWide ? ['Island-wide'] : d.areas || [],
+      // { id, name, poster, duration } – the files are in IndexedDB (composables/useVideoStore.js)
+      videos: (d.videos || []).map((v) => ({ id: v.id, title: v.title || '', poster: v.poster, duration: v.duration }))
     }
   }
 }
 
+// ---- featured placements ----
+// A featured listing is a paid placement for a set period:
+//   overrides[id] = { featured: true, featuredFrom, featuredUntil, featuredAmount }
+// While the period runs it sits on top of the catalog (highest payment first);
+// afterwards it drops back into the normal listings automatically.
+export const DAY_MS = 24 * 60 * 60 * 1000
+export const featuredPeriod = (days, amount = 0, from = Date.now()) => ({
+  featured: true,
+  featuredFrom: new Date(from).toISOString(),
+  featuredUntil: new Date(from + Math.max(0.01, Number(days) || 0) * DAY_MS).toISOString(),
+  featuredAmount: Math.max(0, Number(amount) || 0)
+})
+export const featuredInfo = (o, now = siteDb.now) => {
+  if (!o?.featured) return null
+  const until = o.featuredUntil ? new Date(o.featuredUntil).getTime() : 0
+  return {
+    from: o.featuredFrom || null,
+    until: o.featuredUntil || null,
+    amount: Number(o.featuredAmount) || 0,
+    active: now < until,
+    msLeft: Math.max(0, until - now)
+  }
+}
+// Older data marked listings featured without a period: give them the default period from now.
+function migrateFeatured() {
+  let changed = false
+  for (const o of Object.values(siteDb.overrides)) {
+    if (o?.featured && !o.featuredUntil) {
+      Object.assign(o, featuredPeriod(siteDb.settings.featuredDays, o.featuredAmount || 0))
+      changed = true
+    }
+  }
+  if (changed) writeLS(KEYS.overrides, siteDb.overrides)
+}
+
 const applyOverride = (l) => {
   const o = siteDb.overrides[l.id]
-  return o ? { ...l, ...o } : l
+  const f = featuredInfo(o)
+  // `featured` is true only while the paid period is running
+  return { ...l, ...(o || {}), featured: !!f?.active, featuredExpired: !!f && !f.active, featuredAmount: f?.amount || 0 }
 }
 
 // Everything the admin can manage (including hidden listings)
@@ -306,7 +350,13 @@ function seedDemoData() {
       history: [{ at: daysAgo(9, 12), by: 'Admin Team', action: 'rejected', note: 'The listing has no photos, no real address and the description does not describe a wedding service.' }]
     })
   ]
-  siteDb.overrides = { 'v-WH-DEMO06': { featured: true }, 'v-WH-DEMO07': { verified: true }, c8: { featured: true, verified: true }, c18: { verified: true } }
+  const days = siteDb.settings.featuredDays || 2
+  siteDb.overrides = {
+    'v-WH-DEMO06': featuredPeriod(days, 4900),
+    'v-WH-DEMO07': { verified: true },
+    c8: { ...featuredPeriod(days, 15000), verified: true },
+    c18: { verified: true }
+  }
 
   siteDb.reviews = [
     { id: 'rv1', listingId: 'c8', listingName: 'Azure Palms Beach Resort', link: '/listing/romantic-destinations-hotels/Azure-Palms-Beach-Resort', name: 'Hiruni & Malith', email: 'hiruni@example.com', title: 'A dream beach wedding', rating: 5, text: 'The staff handled everything from the poruwa setup to the sunset dinner. Our guests still talk about it.', status: 'pending', createdAt: daysAgo(0, 8) },
@@ -467,7 +517,7 @@ export const useSiteData = () => {
     s.decisionNote = note
     pushHistory(s, 'approved', note, by)
     const o = { ...(siteDb.overrides[s.listingId] || {}) }
-    if (featured) o.featured = true
+    if (featured) Object.assign(o, featuredPeriod(siteDb.settings.featuredDays, s.plan !== 'free' ? planAmount(s.plan, s.billing) : 0))
     if (verified) o.verified = true
     delete o.hidden
     siteDb.overrides[s.listingId] = o
@@ -544,6 +594,7 @@ export const useSiteData = () => {
     if (!s) return
     siteDb.submissions = siteDb.submissions.filter((x) => x.ref !== ref)
     if (s.listingId) delete siteDb.overrides[s.listingId]
+    deleteVideoBlobs((s.data?.videos || []).map((v) => v.id))
     save('submissions')
     save('overrides')
     log('listing', `deleted the request from ${s.businessName} (${ref})`, '/admin/requests')
@@ -554,10 +605,19 @@ export const useSiteData = () => {
     const o = { ...(siteDb.overrides[listing.id] || {}) }
     if (value) o[flag] = true
     else delete o[flag]
+    if (flag === 'featured' && !value) ['featuredFrom', 'featuredUntil', 'featuredAmount'].forEach((k) => delete o[k])
     siteDb.overrides[listing.id] = o
     save('overrides')
     const verbs = { featured: ['featured', 'removed the featured badge from'], verified: ['verified', 'removed verification from'], hidden: ['hid', 'restored'] }
     log('listing', `${value ? verbs[flag][0] : verbs[flag][1]} ${listing.name}`, '/admin/listings')
+  }
+
+  // Feature a listing for `days` days, ranked by the amount paid.
+  const featureListing = (listing, { days, amount }) => {
+    siteDb.now = Date.now()
+    siteDb.overrides[listing.id] = { ...(siteDb.overrides[listing.id] || {}), ...featuredPeriod(days, amount) }
+    save('overrides')
+    log('listing', `featured ${listing.name} for ${days} day${Number(days) === 1 ? '' : 's'} (${fmtLKR(amount)})`, '/admin/listings')
   }
 
   // ---- reviews ----
@@ -650,6 +710,7 @@ export const useSiteData = () => {
     addSubmissionNote,
     deleteSubmission,
     setListingFlag,
+    featureListing,
     addReview,
     setReviewStatus,
     deleteReview,

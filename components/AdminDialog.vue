@@ -45,6 +45,26 @@
           <p v-if="error" class="mt-1 text-xs text-red-600" role="alert">{{ error }}</p>
         </div>
 
+        <div v-if="d.fields?.length" class="mt-5 grid gap-3 sm:grid-cols-2">
+          <div v-for="f in fields" :key="f.key">
+            <label class="adm-label" :for="`adm-dlg-${f.key}`">{{ f.label }}</label>
+            <input
+              :id="`adm-dlg-${f.key}`"
+              v-model.number="f.value"
+              type="number"
+              inputmode="decimal"
+              :min="f.min"
+              :max="f.max"
+              :step="f.step || 1"
+              class="adm-input"
+              :class="{ '!border-red-400': f.error }"
+              :placeholder="f.placeholder || ''"
+            >
+            <p v-if="f.error" class="mt-1 text-xs text-red-600" role="alert">{{ f.error }}</p>
+            <p v-else-if="f.hint" class="mt-1 text-xs text-charcoal-soft">{{ f.hint }}</p>
+          </div>
+        </div>
+
         <div v-if="d.checks?.length" class="mt-4 space-y-2">
           <label v-for="c in checks" :key="c.key" class="flex cursor-pointer items-start gap-3 rounded-xl p-3 ring-1 ring-charcoal/10 transition hover:bg-ivory">
             <input v-model="c.value" type="checkbox" class="mt-0.5 h-4 w-4 accent-rosewood">
@@ -69,6 +89,7 @@ const { state: d, close } = useAdminDialog()
 const value = ref('')
 const error = ref('')
 const checks = ref([])
+const fields = ref([])
 const field = ref(null)
 const okBtn = ref(null)
 
@@ -77,8 +98,9 @@ watch(d, async (v) => {
   value.value = v.input?.value || ''
   error.value = ''
   checks.value = (v.checks || []).map((c) => ({ ...c, value: !!c.value }))
+  fields.value = (v.fields || []).map((f) => ({ ...f, error: '' }))
   await nextTick()
-  ;(field.value || okBtn.value)?.focus()
+  ;(field.value || (fields.value[0] && document.getElementById(`adm-dlg-${fields.value[0].key}`)) || okBtn.value)?.focus()
 })
 
 const toneIcon = computed(() => ({ danger: 'bg-red-50 text-red-600', success: 'bg-emerald-50 text-emerald-600', warn: 'bg-sky-50 text-sky-600' })[d.value?.tone] || 'bg-rosewood-50 text-rosewood')
@@ -89,7 +111,24 @@ const ok = () => {
     error.value = d.value.input.error || 'Please add a short explanation.'
     return
   }
-  close(d.value.input || d.value.checks ? { value: value.value.trim(), checks: Object.fromEntries(checks.value.map((c) => [c.key, c.value])) } : true)
+  // number fields: required + min / max
+  let bad = false
+  for (const f of fields.value) {
+    const n = f.value
+    f.error = ''
+    if (n === '' || n == null || Number.isNaN(Number(n))) f.error = f.required ? 'Please enter a number.' : ''
+    else if (f.min != null && n < f.min) f.error = `Must be at least ${f.min}.`
+    else if (f.max != null && n > f.max) f.error = `Must be ${f.max} or less.`
+    if (f.error) bad = true
+  }
+  if (bad) return
+  close(d.value.input || d.value.checks || d.value.fields
+    ? {
+        value: value.value.trim(),
+        checks: Object.fromEntries(checks.value.map((c) => [c.key, c.value])),
+        fields: Object.fromEntries(fields.value.map((f) => [f.key, f.value === '' ? null : Number(f.value)]))
+      }
+    : true)
 }
 const cancel = () => close(null)
 

@@ -159,6 +159,17 @@
           <AppIcon name="image" :size="18" /> No photos were uploaded{{ current.photos ? ' (they did not fit in browser storage)' : '' }}.
         </div>
 
+        <!-- Video clips -->
+        <section v-if="d.videos?.length" class="mb-6">
+          <p class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-charcoal-soft"><AppIcon name="video" :size="15" /> Video clips ({{ d.videos.length }})</p>
+          <div class="grid grid-cols-2 gap-2">
+            <figure v-for="v in d.videos" :key="v.id">
+              <video :src="videoSrc[v.id] || undefined" :poster="v.poster" controls playsinline preload="none" class="aspect-video w-full rounded-xl bg-black object-cover" />
+              <figcaption class="mt-1 truncate text-[11px] text-charcoal-soft">{{ v.title || 'Untitled clip' }} · {{ fmtDuration(v.duration) }}<template v-if="videoSrc[v.id] === ''"> · file not in this browser</template></figcaption>
+            </figure>
+          </div>
+        </section>
+
         <!-- Quality checks -->
         <section class="mb-6 rounded-2xl bg-white p-4 ring-1 ring-charcoal/[0.07]">
           <div class="flex items-center justify-between">
@@ -257,6 +268,7 @@
 </template>
 
 <script setup>
+import { videoObjectUrl, fmtDuration } from '~/composables/useVideoStore'
 import { weddingCategories } from '~/data/weddingCategories'
 import { plans } from '~/data/businessPlans'
 import { catalog } from '~/data/catalog'
@@ -352,6 +364,13 @@ const d = computed(() => current.value?.data || {})
 const openRef = (ref) => router.push({ query: { ...route.query, ref } })
 const closeRef = () => router.push({ query: { ...route.query, ref: undefined } })
 const photo = ref(null)
+// uploaded clips are kept in this browser's IndexedDB
+const videoSrc = ref({})
+watch(() => d.value.videos, async (list) => {
+  for (const v of list || []) {
+    if (!(v.id in videoSrc.value)) videoSrc.value = { ...videoSrc.value, [v.id]: await videoObjectUrl(v.id) }
+  }
+}, { immediate: true })
 watch(current, () => (photo.value = null))
 
 const safeUrl = (u) => {

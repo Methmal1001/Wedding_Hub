@@ -1,9 +1,9 @@
 <template>
   <article
     v-if="compact"
-    class="group relative flex h-full flex-col items-center rounded-2xl bg-white p-4 text-center shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:ring-blush-dark sm:p-5"
+    class="group relative flex h-full flex-col items-center rounded-2xl p-4 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-5"
+    :class="item.featured ? 'featured-card' : 'bg-white ring-1 ring-line hover:ring-blush-dark'"
   >
-    <span v-if="item.featured" class="badge-featured absolute left-3 top-3 z-10 shadow-sm"><AppIcon name="star" :size="11" filled /> Featured</span>
     <button
       type="button"
       class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-rose-50 text-rose-500 transition hover:scale-110 hover:bg-rose-500 hover:text-white"
@@ -39,7 +39,9 @@
           <AppIcon name="verified" :size="15" />
         </span>
       </span>
-      <h3 class="mt-3 min-h-10 w-full font-serif text-lg font-semibold leading-snug text-charcoal transition-colors group-hover:text-rosewood sm:mt-4 sm:min-h-12 sm:text-xl">
+      <!-- paid featured placement: gold ribbon on the avatar's lower edge -->
+      <FeaturedMark v-if="item.featured" small class="relative z-10 -mt-3" />
+      <h3 class="mt-3min-h-10 w-full font-serif text-lg font-semibold leading-snug text-charcoal transition-colors group-hover:text-rosewood sm:mt-4 sm:min-h-12 sm:text-xl">
         {{ item.name }}
       </h3>
       <p v-if="category" class="mt-1 line-clamp-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">{{ category }}</p>
@@ -62,8 +64,10 @@
 
   <article
     v-else
-    class="group relative flex h-full flex-col rounded-[28px] bg-white p-2.5 shadow-soft ring-1 ring-rosewood/5 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift"
+    class="group relative flex h-full flex-col rounded-[28px] p-2.5 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift"
+    :class="item.featured ? 'featured-card' : 'bg-white ring-1 ring-rosewood/5'"
   >
+    <FeaturedMark v-if="item.featured" class="absolute left-5 top-5 z-10" />
     <!-- Three-photo collage -->
     <div class="relative grid grid-cols-3 gap-1.5 overflow-hidden rounded-[22px]">
       <div v-for="(src, i) in item.gallery" :key="src" class="aspect-[4/5] overflow-hidden" :class="tileRadius(i)">

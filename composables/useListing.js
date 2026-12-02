@@ -1,3 +1,4 @@
+import { listingVideos } from '~/data/listingVideos'
 import { liveCatalog, publishedReviews } from '~/composables/useSiteData'
 import { vendors } from '~/data/vendors'
 import { listingDetails } from '~/data/listingDetails'
@@ -48,6 +49,8 @@ export const getListingDetails = (item) => {
     instagram: extra.instagram || '',
     email: extra.email || '',
     offerings: extra.offerings || [],
-    areas: extra.areas || []
+    areas: extra.areas || [],
+    // short video clips: uploaded by the vendor, or the sample clips
+    videos: extra.videos?.length ? extra.videos : listingVideos[item.id] || []
   }
 }

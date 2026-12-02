@@ -38,6 +38,12 @@
               <input id="set-sla" v-model.number="form.reviewSlaDays" type="number" min="1" max="14" class="adm-input" :class="{ '!border-red-400': errors.reviewSlaDays }">
               <p v-if="errors.reviewSlaDays" class="mt-1 text-xs text-red-600">{{ errors.reviewSlaDays }}</p>
             </div>
+            <div>
+              <label class="adm-label" for="set-featured">Featured period (days)</label>
+              <input id="set-featured" v-model.number="form.featuredDays" type="number" min="1" max="365" class="adm-input" :class="{ '!border-red-400': errors.featuredDays }">
+              <p v-if="errors.featuredDays" class="mt-1 text-xs text-red-600">{{ errors.featuredDays }}</p>
+              <p v-else class="mt-1 text-xs text-charcoal-soft">How long a featured listing stays on top of the catalog.</p>
+            </div>
           </div>
           <div class="mt-5 flex items-center justify-end gap-3">
             <span v-if="dirty" class="text-xs text-amber-700">Unsaved changes</span>
@@ -134,6 +140,7 @@ const saveSettings = () => {
   Object.keys(errors).forEach((k) => delete errors[k])
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.supportEmail)) errors.supportEmail = 'Enter a valid e-mail address.'
   if (!(form.reviewSlaDays >= 1 && form.reviewSlaDays <= 14)) errors.reviewSlaDays = 'Choose between 1 and 14 days.'
+  if (!(form.featuredDays >= 1 && form.featuredDays <= 365)) errors.featuredDays = 'Choose between 1 and 365 days.'
   if (Object.keys(errors).length) return
   site.updateSettings({ ...form })
   show('Your settings have been saved.', { title: 'Saved', icon: 'check' })

@@ -32,8 +32,10 @@
             <!-- Photos -->
             <article id="photos" class="panel">
               <div class="flex items-end justify-between gap-3">
-                <h2 class="panel-title">Photo gallery</h2>
-                <span class="text-xs text-charcoal-soft">{{ photos.length }} photos</span>
+                <h2 class="panel-title">{{ videos.length ? 'Photos & videos' : 'Photo gallery' }}</h2>
+                <span class="text-xs text-charcoal-soft">
+                  {{ photos.length }} photos<template v-if="videos.length"> · {{ videos.length }} {{ videos.length === 1 ? 'video' : 'videos' }}</template>
+                </span>
               </div>
               <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <button
@@ -50,6 +52,22 @@
                     <AppIcon name="search" :size="22" />
                   </span>
                 </button>
+              </div>
+
+              <!-- Short video clips (play muted while on screen; open with sound) -->
+              <div v-if="videos.length" class="mt-6">
+                <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                  <AppIcon name="video" :size="15" class="text-rosegold-dark" />
+                  Video clips
+                </p>
+                <div class="mt-3 grid gap-3" :class="videos.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2'">
+                  <GalleryVideo
+                    v-for="(v, j) in videos"
+                    :key="v.src || v.id"
+                    :video="v"
+                    @open="openLightbox(photos.length + j)"
+                  />
+                </div>
               </div>
             </article>
 
@@ -366,11 +384,11 @@
         class="fixed inset-0 z-[90] overflow-hidden bg-[#0b0b0d]"
         role="dialog"
         aria-modal="true"
-        :aria-label="`${listing.name} photo ${lightbox + 1} of ${photos.length}`"
+        :aria-label="`${listing.name} ${media[lightbox].type} ${lightbox + 1} of ${media.length}`"
       >
-        <!-- ambient backdrop: the current photo, heavily blurred and dimmed -->
+        <!-- ambient backdrop: the current photo (or video poster), heavily blurred and dimmed -->
         <Transition name="lb-bg">
-          <img :key="'bg' + lightbox" :src="photos[lightbox]" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-3xl saturate-150">
+          <img :key="'bg' + lightbox" :src="thumbOf(media[lightbox])" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-3xl saturate-150">
         </Transition>
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
 
@@ -378,45 +396,61 @@
         <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <p class="min-w-0 truncate text-sm font-medium text-white/90">
             {{ listing.name }}
-            <span class="ml-2 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/75 ring-1 ring-white/15">{{ lightbox + 1 }} / {{ photos.length }}</span>
+            <span class="ml-2 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/75 ring-1 ring-white/15">{{ lightbox + 1 }} / {{ media.length }}</span>
+            <span v-if="media[lightbox].type === 'video' && media[lightbox].title" class="ml-2 text-xs text-white/70">{{ media[lightbox].title }}</span>
           </p>
           <button type="button" class="lb-btn relative" aria-label="Close" @click="lightbox = null">
             <AppIcon name="close" :size="20" />
           </button>
         </div>
 
-        <!-- photo -->
+        <!-- photo or video -->
         <div class="absolute inset-0 flex items-center justify-center px-4 pb-28 pt-20 sm:px-20" @click.self="lightbox = null">
           <Transition name="lb-fade" mode="out-in">
+            <video
+              v-if="media[lightbox].type === 'video'"
+              :key="'v' + lightbox"
+              :src="videoSrcs[lightbox] || undefined"
+              :poster="media[lightbox].poster"
+              class="max-h-full max-w-full rounded-xl bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
+              controls
+              autoplay
+              playsinline
+              :aria-label="media[lightbox].title || 'Video clip'"
+            />
             <img
+              v-else
               :key="lightbox"
-              :src="photos[lightbox]"
+              :src="media[lightbox].src"
               :alt="`${listing.name} photo ${lightbox + 1}`"
               class="max-h-full max-w-full rounded-xl object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
             >
           </Transition>
         </div>
 
-        <button type="button" class="lb-btn absolute left-3 top-1/2 z-10 -translate-y-1/2 sm:left-6" aria-label="Previous photo" @click="stepLightbox(-1)">
+        <button type="button" class="lb-btn absolute left-3 top-1/2 z-10 -translate-y-1/2 sm:left-6" aria-label="Previous" @click="stepLightbox(-1)">
           <AppIcon name="arrowRight" :size="18" class="rotate-180" />
         </button>
-        <button type="button" class="lb-btn absolute right-3 top-1/2 z-10 -translate-y-1/2 sm:right-6" aria-label="Next photo" @click="stepLightbox(1)">
+        <button type="button" class="lb-btn absolute right-3 top-1/2 z-10 -translate-y-1/2 sm:right-6" aria-label="Next" @click="stepLightbox(1)">
           <AppIcon name="arrowRight" :size="18" />
         </button>
 
         <!-- thumbnails -->
         <div class="absolute inset-x-0 bottom-0 z-10 flex justify-center gap-2 overflow-x-auto px-4 pb-5 pt-3">
           <button
-            v-for="(ph, i) in photos"
-            :key="ph + i"
+            v-for="(m, i) in media"
+            :key="thumbOf(m) + i"
             type="button"
-            class="h-14 w-14 shrink-0 overflow-hidden rounded-lg ring-2 transition sm:h-16 sm:w-16"
+            class="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg ring-2 transition sm:h-16 sm:w-16"
             :class="i === lightbox ? 'opacity-100 ring-white' : 'opacity-50 ring-transparent hover:opacity-90'"
-            :aria-label="`Show photo ${i + 1}`"
+            :aria-label="m.type === 'video' ? `Play video: ${m.title || i + 1}` : `Show photo ${i + 1}`"
             :aria-current="i === lightbox"
             @click="lightbox = i"
           >
-            <img :src="ph" alt="" class="h-full w-full object-cover" loading="lazy">
+            <img :src="thumbOf(m)" alt="" class="h-full w-full object-cover" loading="lazy">
+            <span v-if="m.type === 'video'" class="absolute inset-0 grid place-items-center bg-black/30 text-white">
+              <AppIcon name="play" :size="16" filled />
+            </span>
           </button>
         </div>
       </div>
@@ -428,6 +462,7 @@
 </template>
 
 <script setup>
+import { resolveVideoSrc } from '~/composables/useVideoStore'
 import { catalogLink } from '~/composables/useCatalog'
 import { getListingDetails } from '~/composables/useListing'
 import { categoryPhotos, subcategoryTiles, relatedSubTiles } from '~/composables/useCategoryPage'
@@ -457,6 +492,17 @@ const { show, comingSoon } = useToast()
 // and the gallery always have five pictures.
 const GENERAL = ['/images/hero-couple.jpg', '/images/inspiration-banner.jpg', '/images/business-cta.jpg']
 const photos = [...new Set([...listing.gallery, ...categoryPhotos(listing.categoryKey), ...GENERAL])].slice(0, 5)
+
+// Short video clips (sample clips, or ones the vendor uploaded). The viewer shows photos, then clips.
+const videos = listing.videos || []
+const media = [...photos.map((src) => ({ type: 'photo', src })), ...videos.map((v) => ({ type: 'video', ...v }))]
+const thumbOf = (m) => (m.type === 'video' ? m.poster || photos[0] : m.src)
+const videoSrcs = ref({})
+onMounted(async () => {
+  for (const [i, m] of media.entries()) {
+    if (m.type === 'video') videoSrcs.value = { ...videoSrcs.value, [i]: await resolveVideoSrc(m) }
+  }
+})
 
 const facts = [
   { label: 'Category', value: listing.categoryName, icon: 'layers' },
@@ -528,7 +574,7 @@ const openLightbox = (i) => {
   lightbox.value = i
 }
 const stepLightbox = (d) => {
-  lightbox.value = (lightbox.value + d + photos.length) % photos.length
+  lightbox.value = (lightbox.value + d + media.length) % media.length
 }
 const onKey = (e) => {
   if (lightbox.value === null) return
