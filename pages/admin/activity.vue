@@ -38,7 +38,7 @@
 
 <script setup>
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Activity log – Wedding Hub Admin' })
+useHead({ title: 'Activity log – WeddingDirectory Admin' })
 
 const type = ref('all')
 const q = ref('')

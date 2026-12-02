@@ -143,7 +143,7 @@
 import { USER_ROLES } from '~/composables/useAuth'
 
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Users – Wedding Hub Admin' })
+useHead({ title: 'Users – WeddingDirectory Admin' })
 
 const route = useRoute()
 const router = useRouter()

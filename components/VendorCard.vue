@@ -40,7 +40,7 @@
         <span
           v-if="vendor.verified"
           class="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700"
-          title="Verified by Wedding Hub"
+          title="Verified by WeddingDirectory"
         >
           <AppIcon name="verified" :size="13" />
           Verified

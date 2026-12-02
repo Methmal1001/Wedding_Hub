@@ -72,7 +72,7 @@
 import { adPlacements } from '~/data/businessPlans'
 
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Advertising – Wedding Hub Admin' })
+useHead({ title: 'Advertising – WeddingDirectory Admin' })
 
 const site = useSiteData()
 const { confirm, prompt } = useAdminDialog()

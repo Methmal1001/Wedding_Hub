@@ -13,7 +13,7 @@ export const useToast = () => {
   }
 
   const comingSoon = (feature) =>
-    show(`${feature} will be available in the next release of Wedding Hub.`, {
+    show(`${feature} will be available in the next release of WeddingDirectory.`, {
       title: 'Coming soon',
       icon: 'sparkles'
     })

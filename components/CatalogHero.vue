@@ -2,7 +2,7 @@
   <section
     class="relative isolate overflow-hidden bg-rosewood-900 text-white"
     aria-roledescription="carousel"
-    aria-label="Wedding Hub catalog highlights"
+    aria-label="WeddingDirectory catalog highlights"
     @mouseenter="pause"
     @mouseleave="resume"
     @focusin="pause"
@@ -29,10 +29,10 @@
     <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-rosewood-900/65 to-transparent" />
 
     <div class="container-site flex min-h-[320px] flex-col justify-center py-10 sm:min-h-[360px] sm:py-12 lg:min-h-[400px]">
-      <p class="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light">Wedding Hub · Sri Lanka</p>
+      <p class="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light">WeddingDirectory · Sri Lanka</p>
       <Transition name="catalog-copy" mode="out-in">
         <div :key="index" class="mt-3 max-w-3xl" aria-live="polite">
-          <h1 class="font-serif text-[2.35rem] font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h1 class="font-serif text-[2.375rem] font-semibold leading-[1.05] sm:text-[3rem] lg:text-[3.75rem]">
             {{ slides[index]?.title }}
           </h1>
           <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
@@ -118,7 +118,7 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: #00F2FF;
+  background: #F0DFC0;
   animation: catalog-dot-progress linear forwards;
 }
 .hero-dot-progress.is-paused {

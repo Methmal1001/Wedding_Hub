@@ -12,7 +12,7 @@
   >
     <!-- Top bar -->
     <div
-      class="overflow-hidden bg-gradient-to-r from-gold-light via-[#7DF7FF] to-[#4DFF00] font-medium text-rosewood-900 transition-[height] duration-500"
+      class="overflow-hidden bg-gradient-to-r from-gold-light via-[#F8F1E6] to-[#D9A5AD] font-medium text-rosewood-900 transition-[height] duration-500"
       :class="scrolled ? 'h-0' : 'h-9'"
     >
       <div class="container-site flex h-9 items-center justify-between gap-4 text-[11px] tracking-[0.18em]">
@@ -40,7 +40,7 @@
     </div>
 
     <!-- Main bar -->
-    <div class="relative border-b border-rosewood/10 bg-ivory/95 backdrop-blur-md">
+    <div class="relative border-b border-line bg-ivory/95 backdrop-blur-md">
       <nav class="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Main">
         <BrandLogo />
 
@@ -230,7 +230,7 @@
                 @click="closeAll"
               >
                 <img :src="megaCat.image" :alt="megaCat.name" class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#03102E]/90 via-[#03102E]/30 to-transparent" />
+                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#402433]/90 via-[#402433]/30 to-transparent" />
                 <span class="font-serif text-2xl font-semibold leading-tight">{{ megaCat.name }}</span>
                 <span class="mt-2 inline-flex items-center gap-1.5 text-sm text-blush">
                   Explore all
@@ -365,7 +365,7 @@ const doLogout = () => {
 const venuesCategory = weddingCategories.find((c) => c.key === 'venues')
 const megaCat = computed(() => weddingCategories.find((c) => c.key === megaKey.value) || weddingCategories[0])
 
-// Primary navigation for the Wedding Hub directory.
+// Primary navigation for the WeddingDirectory directory.
 const menu = [
   { label: 'Home', target: 'home' },
   { label: 'Catalog', to: '/catalog' },
@@ -466,7 +466,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .shadow-header {
-  box-shadow: 0 10px 30px -14px rgba(0, 42, 143, 0.25);
+  box-shadow: 0 10px 30px -14px rgba(64, 36, 51, 0.25);
 }
 .icon-btn {
   @apply grid h-11 w-11 place-items-center rounded-full text-charcoal transition-all duration-300 hover:bg-rosewood/5 hover:text-rosewood;
@@ -476,10 +476,10 @@ onBeforeUnmount(() => {
 }
 
 .nav-link {
-  @apply relative whitespace-nowrap px-3 py-2 text-[14px] font-medium tracking-wide text-charcoal transition-colors duration-300 hover:text-rosewood 2xl:px-4;
+  @apply relative whitespace-nowrap px-3 py-2 text-[14px] font-medium tracking-wide text-burgundy transition-colors duration-300 hover:text-rosegold-dark 2xl:px-4;
 }
 .nav-link.is-active {
-  @apply text-rosewood;
+  @apply font-semibold text-primary;
 }
 .nav-link::after {
   content: '';
@@ -488,7 +488,7 @@ onBeforeUnmount(() => {
   bottom: 2px;
   height: 1.5px;
   width: 0;
-  background: linear-gradient(90deg, #00D2E6, #0049F2);
+  background: linear-gradient(90deg, #B98278, #99675F);
   transition: width 0.35s ease, left 0.35s ease;
 }
 .nav-link:hover::after,

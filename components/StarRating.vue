@@ -3,7 +3,7 @@
     <div class="flex items-center gap-0.5">
       <span v-for="i in 5" :key="i" class="relative inline-block h-3.5 w-3.5 text-amber-100">
         <AppIcon name="star" :size="14" :stroke-width="1.2" filled class="absolute inset-0" />
-        <span class="absolute inset-0 overflow-hidden text-amber-400" :style="{ width: fill(i) }">
+        <span class="absolute inset-0 overflow-hidden text-star" :style="{ width: fill(i) }">
           <AppIcon name="star" :size="14" :stroke-width="1.2" filled />
         </span>
       </span>

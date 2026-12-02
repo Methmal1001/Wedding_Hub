@@ -11,7 +11,7 @@
       <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-gold-light/40 blur-3xl" />
 
       <header class="relative flex items-center justify-between px-5 py-5 sm:px-10">
-        <NuxtLink to="/" class="lg:invisible" aria-label="Wedding Hub home"><BrandLogo /></NuxtLink>
+        <BrandLogo class="lg:invisible" />
         <NuxtLink to="/" class="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-charcoal-soft transition hover:bg-rosewood-50 hover:text-rosewood">
           <AppIcon name="arrowRight" :size="15" class="rotate-180" />
           Back to home
@@ -41,7 +41,7 @@
             <Transition :name="mode === 'register' ? 'slide-left' : 'slide-right'" mode="out-in">
               <!-- ============ LOG IN ============ -->
               <form v-if="mode === 'login'" key="login" class="mt-8" novalidate @submit.prevent="doLogin">
-                <h1 class="font-serif text-[2rem] font-semibold leading-tight text-charcoal">Log in to Wedding Hub</h1>
+                <h1 class="font-serif text-[2rem] font-semibold leading-tight text-charcoal">Log in to WeddingDirectory</h1>
                 <p class="mt-1.5 text-sm text-charcoal-soft">Welcome back! Pick up right where you left off.</p>
 
                 <Transition name="pop">
@@ -90,7 +90,7 @@
                 </div>
 
                 <p class="mt-7 text-center text-sm text-charcoal-soft">
-                  New to Wedding Hub?
+                  New to WeddingDirectory?
                   <NuxtLink :to="{ path: '/auth/register', query: carryQuery }" replace class="font-semibold text-rosewood hover:underline">Create an account</NuxtLink>
                 </p>
               </form>
@@ -239,10 +239,10 @@
                   <AppIcon name="heart" :size="h.s" filled />
                 </span>
                 <svg viewBox="0 0 80 80" class="success-check h-24 w-24" aria-hidden="true">
-                  <circle cx="40" cy="40" r="34" pathLength="1" fill="none" stroke="#0049F2" stroke-width="3" />
-                  <path d="M26 41l10 10 19-21" pathLength="1" fill="none" stroke="#0049F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="40" cy="40" r="34" pathLength="1" fill="none" stroke="#99675F" stroke-width="3" />
+                  <path d="M26 41l10 10 19-21" pathLength="1" fill="none" stroke="#99675F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <p class="mt-5 font-script text-4xl text-rosewood">{{ success.title }}</p>
+                <p class="mt-5 font-decorative italic text-4xl text-rosewood">{{ success.title }}</p>
                 <p class="mt-2 text-sm text-charcoal-soft">{{ success.text }}</p>
               </div>
             </Transition>
@@ -273,7 +273,7 @@ if (!['login', 'register'].includes(String(route.params.mode))) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-useSeoMeta({ title: () => (mode.value === 'login' ? 'Log in – Wedding Hub' : 'Create an account – Wedding Hub') })
+useSeoMeta({ title: () => (mode.value === 'login' ? 'Log in – WeddingDirectory' : 'Create an account – WeddingDirectory') })
 useSplash().finish()
 
 const auth = useAuth()
@@ -436,7 +436,7 @@ const burst = Array.from({ length: 10 }, (_, i) => {
     r: (i * 37) % 60 - 30,
     s: 12 + (i % 3) * 5,
     d: 0.35 + (i % 4) * 0.05,
-    c: ['#0049F2', '#00D2E6', '#BDE9FA'][i % 3]
+    c: ['#99675F', '#B98278', '#F0DFC0'][i % 3]
   }
 })
 </script>

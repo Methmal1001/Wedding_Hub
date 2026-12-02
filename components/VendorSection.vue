@@ -1,5 +1,5 @@
 <template>
-  <section id="vendors" class="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+  <section id="vendors" class="relative overflow-hidden bg-section py-20 sm:py-24 lg:py-28">
     <!-- Soft decorative blush -->
     <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-blush/30 blur-3xl" />
     <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-gold/10 blur-3xl" />

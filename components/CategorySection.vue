@@ -23,7 +23,7 @@
               class="cat-img absolute inset-0 -z-10 h-full w-full object-cover"
             >
             <!-- bottom shade so the white name reads clearly -->
-            <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#03102E]/90 via-[#03102E]/25 to-transparent" />
+            <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#402433]/90 via-[#402433]/25 to-transparent" />
             <!-- brand overlay that appears on hover -->
             <div class="cat-overlay absolute inset-0 -z-10 bg-gradient-to-t from-rosewood-900/95 via-rosewood-800/80 to-rosewood/40" />
 
@@ -35,7 +35,7 @@
             <!-- DEFAULT: name straight on the photo (no background) -->
             <div class="cat-label absolute inset-x-0 bottom-0 p-4 sm:p-5">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="cat-name min-w-0 font-serif text-[1.15rem] font-semibold leading-tight text-white sm:text-[1.55rem]">
+                <h3 class="cat-name min-w-0 font-serif text-[1.1rem] font-semibold leading-tight text-white sm:text-[1.6rem]">
                   {{ cat.name }}
                 </h3>
                 <span class="hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ring-1 ring-white/60 sm:inline-block">
@@ -43,7 +43,7 @@
                 </span>
               </div>
               <p class="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-white/80 sm:hidden">{{ cat.vendorCount }} vendors</p>
-              <span class="mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-gold-light to-[#4DFF00]" />
+              <span class="mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-gold-light to-[#D9A5AD]" />
             </div>
 
             <!-- HOVER: details panel -->
@@ -51,20 +51,11 @@
               <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light sm:text-[11px]">
                 {{ cat.vendorCount }} vendors
               </p>
-              <h3 class="mt-1 font-serif text-[1.2rem] font-semibold leading-tight text-white sm:text-[1.55rem]">
+              <h3 class="mt-1 font-serif text-[1.15rem] font-semibold leading-tight text-white sm:text-[1.6rem]">
                 {{ cat.name }}
               </h3>
               <p class="mt-1.5 hidden text-sm leading-snug text-white/80 sm:block">{{ cat.blurb }}</p>
-              <ul class="mt-3 hidden flex-wrap gap-1.5 sm:flex">
-                <li
-                  v-for="sub in cat.subcategories.slice(0, 3)"
-                  :key="sub"
-                  class="max-w-full truncate rounded-full bg-white/15 px-2.5 py-1 text-[11px] text-white ring-1 ring-white/25 backdrop-blur"
-                >
-                  {{ sub }}
-                </li>
-              </ul>
-              <span class="mt-3.5 inline-flex items-center gap-1.5 self-start rounded-full bg-gradient-to-r from-gold-light to-[#4DFF00] px-3.5 py-1.5 text-xs font-semibold text-rosewood-900 sm:mt-4 sm:px-4 sm:py-2 sm:text-[13px]">
+              <span class="mt-3.5 inline-flex items-center gap-1.5 self-start rounded-full bg-gradient-to-r from-gold-light to-[#D9A5AD] px-3.5 py-1.5 text-xs font-semibold text-rosewood-900 sm:mt-4 sm:px-4 sm:py-2 sm:text-[13px]">
                 Explore services
                 <AppIcon name="arrowRight" :size="14" />
               </span>
@@ -87,7 +78,7 @@ const openCategory = (cat) => navigateTo(catalogLink({ category: cat.key }))
 
 <style scoped>
 .cat-name {
-  text-shadow: 0 2px 12px rgba(3, 16, 46, 0.55);
+  text-shadow: 0 2px 12px rgba(64, 36, 51, 0.55);
 }
 .cat-img {
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -121,7 +112,7 @@ const openCategory = (cat) => navigateTo(catalogLink({ category: cat.key }))
 .cat-card:focus-visible .cat-arrow {
   transform: rotate(45deg);
   background-color: #fff;
-  color: #0049f2;
+  color: #99675F;
 }
 .cat-card:hover .cat-label,
 .cat-card:focus-visible .cat-label {

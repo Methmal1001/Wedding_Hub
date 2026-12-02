@@ -7,15 +7,15 @@
         v-if="chatOpen"
         class="chat-panel absolute bottom-[4.5rem] right-0 flex max-h-[min(560px,calc(100vh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-rosewood/10"
         role="dialog"
-        aria-label="Wedding Hub assistant (demo)"
+        aria-label="WeddingDirectory assistant (demo)"
       >
         <header class="flex items-center gap-3 bg-gradient-to-br from-rosewood to-rosewood-800 px-5 py-4 text-white">
           <span class="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow-soft ring-2 ring-white/40">
-            <img src="/favicon.svg" alt="" class="h-7 w-7" width="28" height="28">
+            <BrandMark :size="34" knockout="#ffffff" />
             <span class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-rosewood" aria-hidden="true" />
           </span>
           <div class="min-w-0 flex-1">
-            <h2 class="font-serif text-lg font-semibold leading-tight">Wedding Hub Assistant</h2>
+            <h2 class="font-serif text-lg font-semibold leading-tight">WeddingDirectory Assistant</h2>
             <p class="text-xs text-white/75">Demo chat · usually replies instantly</p>
           </div>
           <button
@@ -105,7 +105,7 @@
       >
         <svg viewBox="0 0 48 48" class="pointer-events-none absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
           <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="2" />
-          <circle cx="24" cy="24" r="22" fill="none" stroke="#00D2E6" stroke-width="2" stroke-linecap="round" pathLength="100" :stroke-dasharray="`${progress} 100`" />
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#B98278" stroke-width="2" stroke-linecap="round" pathLength="100" :stroke-dasharray="`${progress} 100`" />
         </svg>
         <AppIcon name="arrowUp" :size="20" class="transition-transform group-hover:-translate-y-0.5" />
       </button>
@@ -116,7 +116,7 @@
       type="button"
       class="launcher relative grid h-14 w-14 place-items-center rounded-full bg-white text-rosewood shadow-soft ring-2 ring-rosewood/25 transition hover:ring-rosewood hover:-translate-y-1 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
       :class="{ 'is-idle': !chatOpen && !opened }"
-      :aria-label="chatOpen ? 'Close chat' : 'Chat with Wedding Hub'"
+      :aria-label="chatOpen ? 'Close chat' : 'Chat with WeddingDirectory'"
       :aria-expanded="chatOpen"
       @click="chatOpen = !chatOpen"
     >
@@ -155,7 +155,7 @@ const scroller = ref(null)
 const input = ref(null)
 let nextId = 1
 const messages = ref([
-  { id: nextId++, from: 'bot', text: 'Hi there! 👋 I’m the Wedding Hub assistant.' },
+  { id: nextId++, from: 'bot', text: 'Hi there! 👋 I’m the WeddingDirectory assistant.' },
   { id: nextId++, from: 'bot', text: 'I can help you find venues, photographers and other wedding vendors in Sri Lanka. What are you planning?' }
 ])
 
@@ -172,7 +172,7 @@ const ANSWERS = [
   { match: /venue|hotel|hall|reception|beach/i, text: 'We have hotels, reception halls and beach venues across the island – Colombo, Kandy, Galle, Bentota and more.', link: { label: 'Browse wedding venues', to: '/catalog?category=venues' } },
   { match: /photo|video|camera|album/i, text: 'Our photographers and videographers cover pre-shoots, the poruwa ceremony, drone shots and highlight films.', link: { label: 'See photographers', to: '/sub-category/photographers' } },
   { match: /bridal|dress|makeup|beauty|salon|hair|saree/i, text: 'For bridal dressing, hair and makeup, have a look at our salons and beauticians.', link: { label: 'Wedding day beauty', to: '/catalog?category=beauty' } },
-  { match: /cater|food|menu|buffet/i, text: 'Caterers on Wedding Hub offer Sri Lankan, Indian and continental buffets – many include a tasting session.', link: { label: 'See caterers', to: '/sub-category/caterers' } },
+  { match: /cater|food|menu|buffet/i, text: 'Caterers on WeddingDirectory offer Sri Lankan, Indian and continental buffets – many include a tasting session.', link: { label: 'See caterers', to: '/sub-category/caterers' } },
   { match: /cake|chocolate/i, text: 'From tiered wedding cakes to cake structures and boxes – we’ve got you covered.', link: { label: 'Cakes & chocolate', to: '/catalog?category=cakes' } },
   { match: /list|business|vendor|advertis|register my/i, text: 'Great! Listing your business is free to start, with Silver and Gold plans for extra visibility.', link: { label: 'List your business', to: '/list-your-business' } },
   { match: /price|cost|budget|cheap|how much/i, text: 'Prices depend on the vendor and package. Every listing shows a starting price, and you can send an enquiry for a quote.', link: { label: 'Browse all vendors', to: '/catalog' } },

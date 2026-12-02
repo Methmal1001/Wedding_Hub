@@ -1,6 +1,6 @@
 <template>
   <form
-    class="search-panel relative rounded-[24px] bg-white/95 p-2 shadow-lift ring-1 ring-white/60 backdrop-blur-md sm:rounded-[28px] sm:p-3"
+    class="search-panel relative rounded-[24px] bg-white/95 p-2 shadow-lift ring-1 ring-white/60 backdrop-blur-md sm:rounded-[24px] sm:p-2"
     role="search"
     aria-label="Search wedding vendors and venues"
     @submit.prevent="submit"
@@ -60,12 +60,12 @@
               :key="s.label"
               role="option"
               :aria-selected="i === highlighted"
-              class="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors"
+              class="flex cursor-pointer flex-col items-start gap-0.5 rounded-xl px-3 py-2 text-sm transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-2.5"
               :class="i === highlighted ? 'bg-rosewood-50 text-rosewood' : 'text-charcoal hover:bg-rosewood-50'"
               @mousedown.prevent="pick(s)"
               @mouseenter="highlighted = i"
             >
-              <span class="truncate">{{ s.label }}</span>
+              <span class="max-w-full truncate">{{ s.label }}</span>
               <span class="shrink-0 text-[10px] font-medium uppercase tracking-[0.18em] text-gold-dark">{{ s.kind }}</span>
             </li>
           </ul>
@@ -78,7 +78,7 @@
         class="field relative rounded-[18px] sm:rounded-[20px] md:rounded-none md:border-l md:border-rosewood/10"
         :class="{ 'ring-2 ring-gold/40': focused === 'loc' }"
       >
-        <span class="icon-tile bg-gradient-to-br from-green-50 to-[#4DFF00]/15 text-green-600"><AppIcon name="pin" :size="18" /></span>
+        <span class="icon-tile bg-gradient-to-br from-green-50 to-[#D9A5AD]/15 text-green-600"><AppIcon name="pin" :size="18" /></span>
         <span class="min-w-0 flex-1">
           <span class="field-label">Location</span>
           <select
@@ -96,7 +96,7 @@
       </label>
 
       <!-- Submit -->
-      <button type="submit" class="btn !min-h-[46px] self-center !rounded-2xl border-2 border-rosewood bg-transparent !px-3.5 !text-sm text-rosewood hover:-translate-y-0.5 hover:bg-rosewood hover:text-white hover:shadow-lift focus-visible:bg-rosewood focus-visible:text-white sm:!min-h-[48px] sm:!px-5 md:!mx-2" aria-label="Search">
+      <button type="submit" class="btn !min-h-[46px] self-center !rounded-2xl border-2 border-rosewood bg-transparent !px-3.5 !text-sm text-rosewood hover:-translate-y-0.5 hover:bg-rosewood hover:text-white hover:shadow-lift focus-visible:bg-rosewood focus-visible:text-white sm:!min-h-[42px] sm:!px-5 md:!mx-2" aria-label="Search">
         <AppIcon name="search" :size="16" />
         <span class="hidden sm:inline">Search</span>
       </button>
@@ -109,7 +109,7 @@
         v-for="p in popular"
         :key="p.label"
         type="button"
-        class="rounded-full bg-white px-3 py-1.5 text-charcoal shadow-sm ring-1 ring-rosewood/10 transition hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-gold-light hover:to-[#4DFF00] hover:text-rosewood-900 hover:ring-transparent"
+        class="rounded-full bg-white px-3 py-1.5 text-charcoal shadow-sm ring-1 ring-rosewood/10 transition hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-gold-light hover:to-[#D9A5AD] hover:text-rosewood-900 hover:ring-transparent"
         @click="quick(p)"
       >
         {{ p.label }}
@@ -195,7 +195,7 @@ const onBlur = () => {
 
 <style scoped>
 .field {
-  @apply flex min-h-[50px] cursor-text items-center gap-3 bg-ivory px-3.5 transition-shadow duration-300 sm:min-h-[60px] sm:px-4 md:bg-transparent;
+  @apply flex min-h-[50px] cursor-text items-center gap-3 bg-ivory px-3.5 transition-shadow duration-300 sm:min-h-[50px] sm:px-4 md:bg-transparent;
 }
 .field-label {
   @apply block text-[10px] font-semibold uppercase tracking-[0.2em] text-rosewood;
@@ -204,6 +204,6 @@ const onBlur = () => {
   @apply mt-0.5 block w-full border-0 bg-transparent p-0 text-[15px] text-charcoal placeholder:text-charcoal-soft/60 focus:outline-none focus:ring-0;
 }
 .icon-tile {
-  @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1 ring-black/[0.03] sm:h-10 sm:w-10;
+  @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1 ring-black/[0.03] sm:h-9 sm:w-9;
 }
 </style>

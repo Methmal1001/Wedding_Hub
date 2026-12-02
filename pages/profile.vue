@@ -52,10 +52,10 @@
                 </span>
                 Member since {{ memberSince }}
               </p>
-              <h1 class="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+              <h1 class="mt-3 font-serif text-[2rem] font-semibold leading-tight sm:text-[2.75rem]">
                 {{ user.name }}
                 <template v-if="user.role === 'couple' && user.partnerName">
-                  <span class="mx-1.5 font-script text-blush">&amp;</span>{{ user.partnerName }}
+                  <span class="mx-1.5 font-decorative italic text-blush">&amp;</span>{{ user.partnerName }}
                 </template>
               </h1>
               <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/80">
@@ -123,7 +123,7 @@
               <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-light">Open <AppIcon name="arrowRight" :size="16" /></span>
             </NuxtLink>
 
-            <!-- Notifications from the Wedding Hub team -->
+            <!-- Notifications from the WeddingDirectory team -->
             <article v-if="notes.length" class="panel">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="panel-title flex items-center gap-2">
@@ -213,7 +213,7 @@
                 <h2 class="panel-title">Profile strength</h2>
                 <div class="relative mt-5 h-36 w-36">
                   <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90" aria-hidden="true">
-                    <circle cx="60" cy="60" r="52" fill="none" stroke="#F2FBFF" stroke-width="10" />
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFAF7" stroke-width="10" />
                     <circle
                       cx="60" cy="60" r="52" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round"
                       pathLength="100" stroke-dasharray="100" :stroke-dashoffset="100 - completeness"
@@ -221,8 +221,8 @@
                     />
                     <defs>
                       <linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#0049F2" />
-                        <stop offset="100%" stop-color="#00D2E6" />
+                        <stop offset="0%" stop-color="#99675F" />
+                        <stop offset="100%" stop-color="#B98278" />
                       </linearGradient>
                     </defs>
                   </svg>
@@ -349,7 +349,7 @@
             <div class="panel flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 class="panel-title">Log out</h2>
-                <p class="mt-1 text-sm text-charcoal-soft">Sign out of Wedding Hub on this browser.</p>
+                <p class="mt-1 text-sm text-charcoal-soft">Sign out of WeddingDirectory on this browser.</p>
               </div>
               <button type="button" class="btn-outline !min-h-[46px] text-sm" @click="doLogout">Log out</button>
             </div>
@@ -385,7 +385,7 @@ import { catalogLink, categoryName } from '~/composables/useCatalog'
 import { WEDDING_CHECKLIST, passwordStrength } from '~/composables/useAuth'
 
 definePageMeta({ middleware: 'auth' })
-useSeoMeta({ title: 'My profile – Wedding Hub' })
+useSeoMeta({ title: 'My profile – WeddingDirectory' })
 useSplash().finish()
 
 const auth = useAuth()
@@ -628,7 +628,7 @@ const floatHearts = [
   position: absolute;
   bottom: -20px;
   z-index: -5;
-  color: rgba(227, 246, 255, 0.35);
+  color: rgba(248, 232, 232, 0.35);
   animation: rise linear infinite;
   pointer-events: none;
 }

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#F5F8FC] text-charcoal">
+  <div class="min-h-screen bg-[#FDF3F1] text-charcoal">
     <!-- ============ Sidebar ============ -->
     <Transition name="fade">
       <div v-if="menuOpen" class="fixed inset-0 z-40 bg-charcoal/50 lg:hidden" @click="menuOpen = false" />
@@ -10,11 +10,9 @@
       aria-label="Admin navigation"
     >
       <div class="flex h-[68px] items-center gap-3 border-b border-white/10 px-5">
-        <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold-light to-gold text-rosewood-900">
-          <AppIcon name="rings" :size="20" />
-        </span>
+        <BrandMark :size="40" light knockout="#572638" />
         <div class="leading-tight">
-          <p class="font-serif text-xl font-semibold">Wedding <span class="italic text-gold-light">Hub</span></p>
+          <p class="font-serif text-xl font-semibold">Wedding<span class="italic text-champagne-light">Directory</span></p>
           <p class="text-[10px] uppercase tracking-[0.3em] text-white/50">Admin panel</p>
         </div>
         <button type="button" class="ml-auto grid h-9 w-9 place-items-center rounded-xl text-white/70 hover:bg-white/10 lg:hidden" aria-label="Close menu" @click="menuOpen = false">
@@ -60,7 +58,7 @@
 
     <!-- ============ Main ============ -->
     <div class="lg:pl-[264px]">
-      <header class="sticky top-0 z-30 border-b border-charcoal/[0.07] bg-[#F5F8FC]/90 backdrop-blur">
+      <header class="sticky top-0 z-30 border-b border-charcoal/[0.07] bg-[#FDF3F1]/90 backdrop-blur">
         <div class="flex h-[68px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <button type="button" class="adm-icon-btn lg:hidden" aria-label="Open menu" @click="menuOpen = true">
             <AppIcon name="menu" :size="20" />

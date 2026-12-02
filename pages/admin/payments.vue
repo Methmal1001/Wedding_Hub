@@ -66,7 +66,7 @@
       <div v-if="invoice" id="invoice-print" class="rounded-2xl bg-white p-6 ring-1 ring-charcoal/[0.07]">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <p class="font-serif text-2xl font-semibold">Wedding <span class="italic text-gold-dark">Hub</span></p>
+            <p class="flex items-center gap-2 font-serif text-2xl font-semibold"><BrandMark :size="36" knockout="#ffffff" />Wedding<span class="italic text-rosegold">Directory</span></p>
             <p class="text-xs text-charcoal-soft">{{ siteDb.settings.supportEmail }}</p>
           </div>
           <AdminBadge :status="isOverdue(invoice) ? 'overdue' : invoice.status" />
@@ -100,7 +100,7 @@
 
 <script setup>
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Payments – Wedding Hub Admin' })
+useHead({ title: 'Payments – WeddingDirectory Admin' })
 
 const route = useRoute()
 const site = useSiteData()

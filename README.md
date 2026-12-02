@@ -1,4 +1,4 @@
-# Wedding Hub
+# WeddingDirectory
 
 Premium wedding directory for Sri Lanka. This is a frontend-only prototype with an animated splash screen, the homepage and a vendor catalog.
 

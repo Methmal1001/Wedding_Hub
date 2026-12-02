@@ -29,10 +29,10 @@
       <p class="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light">
         {{ eyebrow || `${category.vendorCount}+ vendors · ${category.subcategories.length} ${category.subcategories.length === 1 ? 'service' : 'services'}` }}
       </p>
-      <h1 class="mt-3 max-w-3xl font-serif text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+      <h1 class="mt-3 max-w-3xl font-serif text-[2.5rem] font-semibold leading-[1.05] sm:text-[3.25rem] lg:text-[4.25rem]">
         {{ title }}
       </h1>
-      <p v-if="tagline" class="mt-3 font-script text-3xl leading-none text-blush sm:text-4xl">{{ tagline }}</p>
+      <p v-if="tagline" class="mt-3 font-decorative italic text-3xl leading-none text-blush sm:text-4xl">{{ tagline }}</p>
 
       <!-- Changing headline for the current slide -->
       <div class="relative mt-6 h-14 max-w-xl overflow-hidden sm:h-8" aria-live="polite">
@@ -118,7 +118,7 @@ const { index, tick, paused, go, next, prev, pause, resume } = useRotator(comput
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: #00F2FF;
+  background: #F0DFC0;
   animation-name: dot-progress;
   animation-timing-function: linear;
   animation-fill-mode: forwards;

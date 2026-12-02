@@ -262,7 +262,7 @@ import { plans } from '~/data/businessPlans'
 import { catalog } from '~/data/catalog'
 
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Listing requests – Wedding Hub Admin' })
+useHead({ title: 'Listing requests – WeddingDirectory Admin' })
 
 const route = useRoute()
 const router = useRouter()
@@ -418,7 +418,7 @@ const historyDot = (a) => ({ approved: 'bg-emerald-500', rejected: 'bg-red-500',
 const mailto = computed(() => {
   const s = current.value
   if (!s) return '#'
-  const subject = `Your Wedding Hub listing ${s.ref}`
+  const subject = `Your WeddingDirectory listing ${s.ref}`
   return `mailto:${s.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hello ${s.data?.contactName || ''},\n\n`)}`
 })
 

@@ -16,12 +16,12 @@
               <AppIcon name="store" :size="13" />
               For wedding businesses
             </p>
-            <h1 class="hero-in mt-6 font-serif text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-[4.2rem]" style="animation-delay: 0.1s">
+            <h1 class="hero-in mt-6 font-serif text-[2.5rem] font-semibold leading-[1.05] sm:text-[3.25rem] lg:text-[4.25rem]" style="animation-delay: 0.1s">
               Grow your wedding business with
               <span class="relative whitespace-nowrap italic text-gold-light">
-                Wedding Hub
+                WeddingDirectory
                 <svg class="underline-draw absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 9C80 2 220 2 297 8" pathLength="1" fill="none" stroke="#00F2FF" stroke-width="3" stroke-linecap="round" />
+                  <path d="M3 9C80 2 220 2 297 8" pathLength="1" fill="none" stroke="#F0DFC0" stroke-width="3" stroke-linecap="round" />
                 </svg>
               </span>
             </h1>
@@ -90,7 +90,7 @@
 
       <!-- ============ Benefits ============ -->
       <section id="why" class="container-site py-20 sm:py-24">
-        <SectionHeading eyebrow="Why Wedding Hub" title="Everything you need to win more weddings" subtitle="Simple tools that put your business in front of couples who are ready to book." />
+        <SectionHeading eyebrow="Why WeddingDirectory" title="Everything you need to win more weddings" subtitle="Simple tools that put your business in front of couples who are ready to book." />
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div v-for="(b, i) in benefits" :key="b.title" v-reveal :style="{ transitionDelay: (i % 3) * 0.08 + 's' }">
             <article class="benefit group h-full">
@@ -182,7 +182,7 @@
         <div class="container-site">
           <div class="mx-auto max-w-2xl text-center">
             <p class="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-light">Advertise with us</p>
-            <h2 class="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Put your brand in the spotlight</h2>
+            <h2 class="mt-3 font-serif text-[1.875rem] font-semibold sm:text-[2.375rem]">Put your brand in the spotlight</h2>
             <p class="mt-4 text-white/75">Rotating banner adverts in the places couples look the most. Pick a placement and a month – we’ll handle the rest.</p>
           </div>
           <div class="mt-12 grid gap-6 lg:grid-cols-3">
@@ -280,8 +280,8 @@
         <div class="relative isolate overflow-hidden rounded-[36px] bg-gradient-to-br from-rosewood to-rosewood-800 px-6 py-14 text-center text-white sm:px-12">
           <div aria-hidden="true" class="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-gold/30 blur-3xl" />
           <div aria-hidden="true" class="absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-blush/30 blur-3xl" />
-          <p class="font-script text-4xl text-blush">Ready when you are</p>
-          <h2 class="mx-auto mt-2 max-w-2xl font-serif text-4xl font-semibold sm:text-5xl">Couples are searching for businesses like yours</h2>
+          <p class="font-decorative italic text-4xl text-blush">Ready when you are</p>
+          <h2 class="mx-auto mt-2 max-w-2xl font-serif text-[1.875rem] font-semibold sm:text-[2.375rem]">Couples are searching for businesses like yours</h2>
           <div class="mt-8 flex flex-wrap justify-center gap-3">
             <button type="button" class="btn-gold btn-shine" @click="jump('apply')">List your business – free</button>
             <NuxtLink v-if="!user" :to="{ path: '/auth/register', query: { type: 'vendor' } }" class="btn-ghost-light">Create a vendor account</NuxtLink>
@@ -334,8 +334,8 @@ import { plans, adPlacements, faqs, vendorStories } from '~/data/businessPlans'
 import { listingLink } from '~/composables/useListing'
 
 useSeoMeta({
-  title: 'List your business – Wedding Hub',
-  description: 'List your wedding business on Wedding Hub for free. Reach couples across Sri Lanka, receive enquiries and grow your bookings.'
+  title: 'List your business – WeddingDirectory',
+  description: 'List your wedding business on WeddingDirectory for free. Reach couples across Sri Lanka, receive enquiries and grow your bookings.'
 })
 useSplash().finish()
 
@@ -472,14 +472,14 @@ onBeforeUnmount(() => {
   top: -10%;
   height: 360px;
   width: 360px;
-  background: rgba(0, 73, 242, 0.55);
+  background: rgba(113, 52, 73, 0.55);
 }
 .glow--b {
   bottom: -20%;
   right: 10%;
   height: 420px;
   width: 420px;
-  background: rgba(0, 210, 230, 0.35);
+  background: rgba(185, 130, 120, 0.35);
   animation-delay: -7s;
 }
 @keyframes glow-move {
@@ -531,7 +531,7 @@ onBeforeUnmount(() => {
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.96);
   padding: 0.6rem 0.9rem 0.6rem 0.6rem;
-  box-shadow: 0 18px 40px -16px rgba(0, 26, 87, 0.55);
+  box-shadow: 0 18px 40px -16px rgba(64, 36, 51, 0.55);
   animation: card-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both, bob 5s ease-in-out infinite;
 }
 .float-card--a {
@@ -623,7 +623,7 @@ onBeforeUnmount(() => {
   @apply h-2 rounded bg-white/20;
 }
 .mock-hl {
-  background: linear-gradient(110deg, #00D2E6 0%, #00F2FF 40%, #00D2E6 80%);
+  background: linear-gradient(110deg, #B98278 0%, #F0DFC0 40%, #B98278 80%);
   background-size: 200% 100%;
   animation: shimmer 2.6s linear infinite;
 }

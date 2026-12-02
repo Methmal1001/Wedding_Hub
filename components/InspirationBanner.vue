@@ -8,14 +8,14 @@
         class="parallax-img absolute inset-0 -z-10 h-[120%] w-full object-cover"
         :style="{ transform: `translate3d(0, ${offset}px, 0)` }"
       >
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#03102E]/85 via-[#0A1F5C]/55 to-[#0A1F5C]/10" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#402433]/85 via-[#572638]/55 to-[#572638]/10" />
 
       <div class="grid items-center gap-10 px-6 py-20 sm:px-12 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:px-20 lg:py-32">
         <div v-reveal class="max-w-xl text-white">
           <p class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-blush sm:text-xs">
             <span class="h-px w-10 bg-blush/70" /> Wedding Ideas &amp; Inspiration
           </p>
-          <h2 class="mt-5 font-serif text-[2.4rem] font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h2 class="mt-5 font-serif text-[2.25rem] font-semibold leading-[1.08] sm:text-[2.75rem] lg:text-[3.375rem]">
             Your Dream Wedding <span class="italic text-blush">Starts Here.</span>
           </h2>
           <p class="mt-5 text-base leading-relaxed text-white/80 sm:text-lg">

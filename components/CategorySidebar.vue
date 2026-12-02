@@ -108,7 +108,7 @@
     <div
       class="relative overflow-hidden rounded-3xl"
       aria-roledescription="carousel"
-      aria-label="Wedding Hub promotions"
+      aria-label="WeddingDirectory promotions"
       @mouseenter="promo.pause"
       @mouseleave="promo.resume"
       @focusin="promo.pause"

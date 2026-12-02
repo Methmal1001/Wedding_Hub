@@ -1,10 +1,10 @@
 <template>
-  <section id="why-us" class="relative py-20 sm:py-24 lg:py-28">
+  <section id="why-us" class="relative bg-section py-20 sm:py-24 lg:py-28">
     <div class="container-site">
       <SectionHeading
-        eyebrow="Why Wedding Hub"
+        eyebrow="Why WeddingDirectory"
         title="Planning Made Beautifully Simple"
-        subtitle="Thousands of Sri Lankan couples trust Wedding Hub to bring every detail of their celebration together."
+        subtitle="Thousands of Sri Lankan couples trust WeddingDirectory to bring every detail of their celebration together."
       />
 
       <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -30,7 +30,7 @@
       <figure v-reveal class="mx-auto mt-16 max-w-3xl text-center">
         <AppIcon name="quote" :size="36" class="mx-auto text-gold" />
         <blockquote class="mt-4 font-serif text-2xl italic leading-snug text-charcoal sm:text-[2rem]">
-          “We found our photographer, florist and a dreamy venue in Galle in a single weekend. Wedding Hub made
+          “We found our photographer, florist and a dreamy venue in Galle in a single weekend. WeddingDirectory made
           planning feel like part of the celebration.”
         </blockquote>
         <figcaption class="mt-5 text-sm text-charcoal-soft">
@@ -71,7 +71,7 @@ const features = [
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #0049F2 0%, #002A8F 100%);
+  background: linear-gradient(145deg, #99675F 0%, #572638 100%);
   opacity: 0;
   transition: opacity 0.5s ease;
 }

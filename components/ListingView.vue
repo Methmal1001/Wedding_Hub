@@ -155,7 +155,7 @@
                         role="radio"
                         :aria-checked="review.rating === n"
                         :aria-label="`${n} star${n > 1 ? 's' : ''}`"
-                        class="text-amber-400 transition hover:scale-110"
+                        class="text-star transition hover:scale-110"
                         @click="review.rating = n"
                       >
                         <AppIcon name="star" :size="24" :filled="n <= review.rating" />
@@ -447,7 +447,7 @@ const reviewInfo = computed(() => {
 })
 
 useSeoMeta({
-  title: `${listing.name} – ${listing.sub} – Wedding Hub`,
+  title: `${listing.name} – ${listing.sub} – WeddingDirectory`,
   description: listing.description
 })
 
@@ -469,9 +469,9 @@ const facts = [
 ].filter(Boolean)
 
 // WhatsApp: opens a chat with the vendor's first phone number and a ready
-// message saying the couple found them on Wedding Hub.
+// message saying the couple found them on WeddingDirectory.
 // Sri Lankan numbers: "077 123 4567" or "+94 77 123 4567" -> 94771234567
-const WHATSAPP_MESSAGE = 'Hi, I found you through Wedding Hub and would like to connect with you.'
+const WHATSAPP_MESSAGE = 'Hi, I found you through WeddingDirectory and would like to connect with you.'
 const whatsappNumber = (phone) => {
   let d = String(phone || '').replace(/\D/g, '')
   if (d.startsWith('940')) d = `94${d.slice(3)}` // "+94 (0)71…"

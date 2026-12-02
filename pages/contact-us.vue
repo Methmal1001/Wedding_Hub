@@ -17,7 +17,7 @@
             <AppIcon name="mail" :size="14" />
             We’re here to help
           </p>
-          <h1 class="mt-5 max-w-3xl font-serif text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 class="mt-5 max-w-3xl font-serif text-[2.5rem] font-semibold leading-[1.05] sm:text-[3.25rem] lg:text-[4.25rem]">
             Let’s talk about your
             <span class="italic text-gold-light"> big day.</span>
           </h1>
@@ -157,8 +157,8 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Contact Us – Wedding Hub',
-  description: 'Get in touch with Wedding Hub for help finding wedding vendors or listing your wedding business in Sri Lanka.'
+  title: 'Contact Us – WeddingDirectory',
+  description: 'Get in touch with WeddingDirectory for help finding wedding vendors or listing your wedding business in Sri Lanka.'
 })
 
 const form = reactive({

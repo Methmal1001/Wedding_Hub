@@ -79,7 +79,7 @@
 
 <script setup>
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Enquiries – Wedding Hub Admin' })
+useHead({ title: 'Enquiries – WeddingDirectory Admin' })
 
 const site = useSiteData()
 const { confirm } = useAdminDialog()

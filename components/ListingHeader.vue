@@ -38,10 +38,10 @@
                 Verified
               </span>
             </p>
-            <h1 class="mt-1.5 font-serif text-[2rem] font-semibold leading-[1.05] text-charcoal sm:text-5xl">{{ listing.name }}</h1>
+            <h1 class="mt-1.5 font-serif text-[2rem] font-semibold leading-[1.08] text-charcoal sm:text-[2.75rem]">{{ listing.name }}</h1>
             <p class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-charcoal-soft">
               <span v-if="listing.rating" class="flex items-center gap-1 font-semibold text-charcoal">
-                <AppIcon name="star" :size="15" filled class="text-amber-400" />
+                <AppIcon name="star" :size="15" filled class="text-star" />
                 {{ listing.rating.toFixed(1) }}
                 <span v-if="listing.reviewCount" class="font-normal text-charcoal-soft">({{ listing.reviewCount }} reviews)</span>
               </span>
@@ -143,7 +143,7 @@ const shareBox = ref(null)
 const copied = ref(false)
 const canNativeShare = ref(false)
 const pageUrl = ref('')
-const shareText = computed(() => `${props.listing.name} on Wedding Hub`)
+const shareText = computed(() => `${props.listing.name} on WeddingDirectory`)
 const shareTargets = computed(() => {
   const url = encodeURIComponent(pageUrl.value)
   const text = encodeURIComponent(shareText.value)

@@ -38,5 +38,5 @@ useSplash().finish()
 const route = useRoute()
 const item = computed(() => findListing(String(route.params.sub), String(route.params.name)))
 
-useSeoMeta({ title: () => (item.value ? `${item.value.name} – ${item.value.sub} – Wedding Hub` : 'Listing – Wedding Hub') })
+useSeoMeta({ title: () => (item.value ? `${item.value.name} – ${item.value.sub} – WeddingDirectory` : 'Listing – WeddingDirectory') })
 </script>

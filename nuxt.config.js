@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Wedding Hub – Where Your Forever Begins',
+      title: 'WeddingDirectory – Where Your Forever Begins',
       htmlAttrs: { lang: 'en' },
       meta: [
         { charset: 'utf-8' },
@@ -31,9 +31,9 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            "Wedding Hub is Sri Lanka's premium wedding directory. Discover trusted vendors, beautiful venues, photographers, bridal salons and inspiring wedding ideas."
+            "WeddingDirectory is Sri Lanka's premium wedding directory. Discover trusted vendors, beautiful venues, photographers, bridal salons and inspiring wedding ideas."
         },
-        { name: 'theme-color', content: '#0049F2' }
+        { name: 'theme-color', content: '#713449' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
@@ -41,7 +41,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Birthstone+Bounce:wght@500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap'
         }
       ]
     }

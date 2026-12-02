@@ -15,10 +15,10 @@
             <AppIcon name="heart" :size="h.s" filled />
           </span>
           <svg viewBox="0 0 80 80" class="success-check mx-auto h-24 w-24" aria-hidden="true">
-            <circle cx="40" cy="40" r="34" pathLength="1" fill="none" stroke="#0049F2" stroke-width="3" />
-            <path d="M26 41l10 10 19-21" pathLength="1" fill="none" stroke="#0049F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="40" cy="40" r="34" pathLength="1" fill="none" stroke="#99675F" stroke-width="3" />
+            <path d="M26 41l10 10 19-21" pathLength="1" fill="none" stroke="#99675F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <p class="mt-5 font-script text-4xl text-rosewood">Thank you!</p>
+          <p class="mt-5 font-decorative italic text-4xl text-rosewood">Thank you!</p>
           <h3 class="mt-2 font-serif text-3xl font-semibold text-charcoal">
             {{ submitted.businessName }} {{ submitted.status === 'approved' ? 'is now live' : submitted.resubmitted ? 'has been resubmitted' : 'has been submitted' }}
           </h3>
@@ -335,7 +335,7 @@
 
               <label class="flex cursor-pointer items-start gap-2.5 text-sm text-charcoal-soft">
                 <input v-model="f.agree" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded accent-rosewood">
-                <span>I confirm these details are correct and I agree to the Wedding Hub listing terms and privacy policy.</span>
+                <span>I confirm these details are correct and I agree to the WeddingDirectory listing terms and privacy policy.</span>
               </label>
               <p v-if="errors.agree" class="field-error -mt-3 pl-7">{{ errors.agree }}</p>
             </div>
@@ -833,7 +833,7 @@ const nextSteps = [
 
 const burst = Array.from({ length: 12 }, (_, i) => {
   const a = (i / 12) * Math.PI * 2
-  return { x: Math.round(Math.cos(a) * 170), y: Math.round(Math.sin(a) * 120), s: 12 + (i % 3) * 5, d: 0.3 + (i % 4) * 0.05, c: ['#0049F2', '#00D2E6', '#BDE9FA'][i % 3] }
+  return { x: Math.round(Math.cos(a) * 170), y: Math.round(Math.sin(a) * 120), s: 12 + (i % 3) * 5, d: 0.3 + (i % 4) * 0.05, c: ['#99675F', '#B98278', '#F0DFC0'][i % 3] }
 })
 </script>
 

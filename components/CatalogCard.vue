@@ -1,8 +1,9 @@
 <template>
   <article
     v-if="compact"
-    class="group relative flex h-full flex-col items-center rounded-2xl bg-white p-4 text-center shadow-soft ring-1 ring-rosewood/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-5"
+    class="group relative flex h-full flex-col items-center rounded-2xl bg-white p-4 text-center shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:ring-blush-dark sm:p-5"
   >
+    <span v-if="item.featured" class="badge-featured absolute left-3 top-3 z-10 shadow-sm"><AppIcon name="star" :size="11" filled /> Featured</span>
     <button
       type="button"
       class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-rose-50 text-rose-500 transition hover:scale-110 hover:bg-rose-500 hover:text-white"
@@ -32,21 +33,22 @@
         <span
           v-if="item.verified"
           class="absolute -bottom-0.5 -right-0.5 grid h-6 w-6 place-items-center rounded-full bg-white text-emerald-600 shadow ring-1 ring-emerald-100"
-          title="Verified by Wedding Hub"
+          title="Verified by WeddingDirectory"
           aria-label="Verified listing"
         >
           <AppIcon name="verified" :size="15" />
         </span>
       </span>
-      <h3 class="mt-3 min-h-10 w-full font-serif text-base font-semibold leading-snug text-charcoal transition-colors group-hover:text-rosewood sm:mt-4 sm:min-h-12 sm:text-lg">
+      <h3 class="mt-3 min-h-10 w-full font-serif text-lg font-semibold leading-snug text-charcoal transition-colors group-hover:text-rosewood sm:mt-4 sm:min-h-12 sm:text-xl">
         {{ item.name }}
       </h3>
+      <p v-if="category" class="mt-1 line-clamp-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">{{ category }}</p>
       <p
         v-if="item.rating"
         class="mt-2 flex items-center justify-center gap-1 text-xs text-charcoal-soft"
         :aria-label="`Rated ${item.rating.toFixed(1)} out of 5${item.reviews ? `, ${item.reviews} reviews` : ''}`"
       >
-        <AppIcon name="star" :size="14" filled class="text-amber-400" />
+        <AppIcon name="star" :size="14" filled class="text-star" />
         <span class="font-semibold text-charcoal">{{ item.rating.toFixed(1) }}</span>
         <span v-if="item.reviews">({{ item.reviews }})</span>
       </p>
@@ -105,7 +107,7 @@
         <span
           v-if="item.verified"
           class="absolute -right-0.5 bottom-0.5 grid h-6 w-6 place-items-center rounded-full bg-white text-emerald-600 shadow"
-          title="Verified by Wedding Hub"
+          title="Verified by WeddingDirectory"
         >
           <AppIcon name="verified" :size="16" />
         </span>
@@ -122,7 +124,7 @@
       <p class="mt-2 flex items-center gap-2 text-sm text-charcoal-soft">
         <template v-if="item.rating">
           <span class="flex items-center gap-1 font-semibold text-charcoal">
-            <AppIcon name="star" :size="14" filled class="text-amber-400" />
+            <AppIcon name="star" :size="14" filled class="text-star" />
             {{ item.rating.toFixed(1) }}
           </span>
           <span class="text-charcoal-soft/50">•</span>

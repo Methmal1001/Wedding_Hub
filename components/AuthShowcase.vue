@@ -27,24 +27,24 @@
     />
 
     <div class="relative flex flex-1 flex-col p-8 xl:p-12">
-      <NuxtLink to="/" class="inline-flex self-start" aria-label="Wedding Hub home">
+      <NuxtLink to="/" class="inline-flex self-start" aria-label="WeddingDirectory home">
         <BrandLogo light />
       </NuxtLink>
 
       <div class="my-auto py-10">
         <!-- Interlocking rings drawing themselves -->
         <svg viewBox="0 0 120 80" class="rings h-16 w-24" aria-hidden="true">
-          <circle cx="45" cy="48" r="24" pathLength="1" fill="none" stroke="#00F2FF" stroke-width="2.2" />
-          <circle cx="75" cy="48" r="24" pathLength="1" fill="none" stroke="#E3F6FF" stroke-width="2.2" />
-          <path d="M60 8l5 6-5 6-5-6z" pathLength="1" fill="#00F2FF" stroke="#00F2FF" stroke-width="1" />
+          <circle cx="45" cy="48" r="24" pathLength="1" fill="none" stroke="#F0DFC0" stroke-width="2.2" />
+          <circle cx="75" cy="48" r="24" pathLength="1" fill="none" stroke="#F8E8E8" stroke-width="2.2" />
+          <path d="M60 8l5 6-5 6-5-6z" pathLength="1" fill="#F0DFC0" stroke="#F0DFC0" stroke-width="1" />
         </svg>
 
         <Transition name="swap" mode="out-in">
           <div :key="mode">
-            <p class="mt-6 font-script text-4xl leading-none text-blush xl:text-5xl">
+            <p class="mt-6 font-decorative italic text-4xl leading-none text-blush xl:text-5xl">
               {{ mode === 'login' ? 'Welcome back' : 'Begin your journey' }}
             </p>
-            <h2 class="mt-4 max-w-md font-serif text-4xl font-semibold leading-[1.1] xl:text-5xl">
+            <h2 class="mt-4 max-w-md font-serif text-[2.25rem] font-semibold leading-[1.1] xl:text-[2.75rem]">
               {{ mode === 'login' ? 'Your wedding plans are waiting for you.' : 'Plan your dream wedding, all in one place.' }}
             </h2>
           </div>
@@ -157,14 +157,14 @@ const petals = [
   top: 8%;
   height: 340px;
   width: 340px;
-  background: #0049F2;
+  background: #99675F;
 }
 .blob--b {
   bottom: -12%;
   right: -12%;
   height: 380px;
   width: 380px;
-  background: #00D2E6;
+  background: #B98278;
   opacity: 0.35;
   animation-delay: -6s;
 }
@@ -179,7 +179,7 @@ const petals = [
   top: -5%;
   z-index: -1;
   border-radius: 150% 0 150% 0;
-  background: linear-gradient(135deg, #E3F6FF, #fff 160%);
+  background: linear-gradient(135deg, #F8E8E8, #fff 160%);
   opacity: 0.55;
   animation: petal-fall linear infinite;
   pointer-events: none;

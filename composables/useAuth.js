@@ -217,7 +217,7 @@ export const useAuth = () => {
         weddingDate: '',
         businessName: '',
         businessCategory: '',
-        bio: 'Wedding Hub moderation team.',
+        bio: 'WeddingDirectory moderation team.',
         avatar: '',
         favourites: [],
         enquiries: [],

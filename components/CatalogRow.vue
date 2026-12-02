@@ -58,7 +58,7 @@
       <p class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-charcoal-soft">
         <template v-if="item.rating">
           <span class="flex items-center gap-1 font-semibold text-charcoal">
-            <AppIcon name="star" :size="14" filled class="text-amber-400" />
+            <AppIcon name="star" :size="14" filled class="text-star" />
             {{ item.rating.toFixed(1) }}
             <span v-if="item.reviews" class="font-normal text-charcoal-soft">({{ item.reviews }})</span>
           </span>

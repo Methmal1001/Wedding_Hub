@@ -1,5 +1,5 @@
 <template>
-  <section id="home" class="relative isolate z-10 flex flex-col bg-white [overflow-x:clip] pb-10 pt-4 sm:pb-12 sm:pt-7 lg:min-h-[calc(100svh-108px)] lg:justify-start lg:pb-10 lg:pt-7">
+  <section id="home" class="relative isolate z-10 flex flex-col bg-ivory [overflow-x:clip] pb-10 pt-4 sm:pb-12 sm:pt-7 lg:min-h-[calc(100svh-108px)] lg:justify-start lg:pb-10 lg:pt-7">
     <!-- ===== Background: wedding rings gently floating down ===== -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <span class="absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-gold-light/10 blur-3xl" />
@@ -28,8 +28,8 @@
               </linearGradient>
               <linearGradient :id="`d${i}`" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#ffffff" />
-                <stop offset="0.45" stop-color="#e3f6ff" />
-                <stop offset="0.7" stop-color="#9fdcff" />
+                <stop offset="0.45" stop-color="#F8E8E8" />
+                <stop offset="0.7" stop-color="#DCE8F2" />
                 <stop offset="1" stop-color="#f4fbff" />
               </linearGradient>
             </defs>
@@ -54,16 +54,16 @@
       </div>
     </div>
 
-    <h1 class="sr-only">Wedding Hub – everything you need for your perfect wedding in Sri Lanka</h1>
+    <h1 class="sr-only">WeddingDirectory – everything you need for your perfect wedding in Sri Lanka</h1>
 
     <div class="w-full">
       <!-- Search (placed above the banner) – highlighted with a greeting and glowing border for signed-in users -->
-      <div class="container-site relative z-20 mb-6 sm:mb-10 lg:mb-14" :class="ready ? 'hero-in' : 'opacity-0'">
-        <div style="animation-delay: 0.1s">
+      <div class="container-site relative z-20 mb-6 sm:mb-8 lg:mb-10" :class="ready ? 'hero-in' : 'opacity-0'">
+        <div ref="searchSlot" class="mx-auto max-w-[1000px]" style="animation-delay: 0.1s" :style="docked ? { minHeight: slotH + 'px' } : null">
           <Transition name="greet">
             <div v-if="user" class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 sm:mb-3">
               <p class="flex items-center gap-2 text-sm text-charcoal sm:gap-2.5 sm:text-[15px]">
-                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-light to-[#4DFF00] text-rosewood-900 sm:h-8 sm:w-8">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-light to-[#D9A5AD] text-rosewood-900 sm:h-8 sm:w-8">
                   <AppIcon name="sparkles" :size="16" />
                 </span>
                 <span>Welcome back, <strong class="font-semibold text-rosewood">{{ firstName }}</strong><span class="hidden sm:inline"> – what are you looking for today?</span></span>
@@ -71,15 +71,20 @@
               <NuxtLink to="/profile" class="hidden text-sm font-medium text-rosewood underline-offset-4 hover:underline sm:inline">My saved vendors →</NuxtLink>
             </div>
           </Transition>
-          <div class="search-shell is-on" :class="{ 'is-spot': spotlight }">
-            <span class="shell-border" aria-hidden="true" />
-            <SearchPanel />
-          </div>
+          <!-- When scrolled past, the same panel docks under the header (moved to <body>, not re-created) -->
+          <Teleport to="body" :disabled="!docked">
+            <div class="search-dock" :class="{ 'is-docked': docked }" :style="docked ? { top: dockTop + 'px' } : null">
+              <div class="search-shell is-on" :class="{ 'is-spot': spotlight && !docked }">
+                <span class="shell-border" aria-hidden="true" />
+                <SearchPanel :show-popular="false" />
+              </div>
+            </div>
+          </Teleport>
         </div>
       </div>
       <!-- banner row is wider than the page container: it uses the free side space -->
       <div
-        class="mx-auto grid w-full max-w-[1680px] items-center gap-10 px-4 sm:px-6 lg:px-8 xl:px-10 lg:grid-cols-[minmax(0,1.95fr)_minmax(0,1fr)] lg:gap-10 xl:gap-12"
+        class="mx-auto grid w-full max-w-[1680px] items-center gap-10 px-4 sm:px-6 lg:px-8 xl:px-10 lg:grid-cols-[minmax(0,2.65fr)_minmax(0,1fr)] lg:gap-8 xl:gap-10"
         :class="ready ? 'hero-in' : 'opacity-0'"
         role="region"
         aria-roledescription="carousel"
@@ -92,11 +97,11 @@
         <!-- ===== Large image banner (pictures only) – bleeds to the left edge ===== -->
         <div class="image-col relative">
           <!-- decorative layers behind the picture -->
-          <span aria-hidden="true" class="frame-tilt absolute inset-0 rounded-[32px] bg-gradient-to-br from-rosewood via-gold to-[#4DFF00] opacity-90" />
+          <span aria-hidden="true" class="frame-tilt absolute inset-0 rounded-[32px] bg-gradient-to-br from-rosewood via-gold to-[#D9A5AD] opacity-90" />
           <span aria-hidden="true" class="absolute -left-5 -top-5 hidden h-28 w-28 rounded-[28px] border-2 border-dashed border-gold/50 sm:block" />
-          <span aria-hidden="true" class="absolute -bottom-6 -right-6 hidden h-40 w-40 rounded-full bg-[radial-gradient(#0049F2_1.5px,transparent_1.5px)] [background-size:14px_14px] opacity-25 sm:block" />
+          <span aria-hidden="true" class="absolute -bottom-6 -right-6 hidden h-40 w-40 rounded-full bg-[radial-gradient(#99675F_1.5px,transparent_1.5px)] [background-size:14px_14px] opacity-25 sm:block" />
           <div
-            class="image-frame relative aspect-[4/3] overflow-hidden rounded-[32px] bg-rosewood-50 shadow-lift ring-4 ring-white sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(300px,calc(100svh-440px),640px)]"
+            class="image-frame relative aspect-[4/3] overflow-hidden rounded-[32px] bg-rosewood-50 shadow-lift ring-4 ring-white sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(340px,calc(100svh-345px),700px)]"
             @touchstart.passive="onTouchStart"
             @touchend="onTouchEnd"
           >
@@ -117,12 +122,10 @@
                 :loading="i === 0 ? 'eager' : 'lazy'"
               >
             </div>
-            <!-- soft light edge, no text on the picture -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-rosewood-900/25 via-transparent to-transparent" />
 
             <!-- floating trust badge -->
-            <div class="badge-float absolute left-4 top-4 flex items-center gap-3 rounded-2xl bg-white/90 px-3.5 py-2.5 shadow-lift backdrop-blur sm:left-6 sm:top-6">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold-light to-[#4DFF00] text-rosewood-900"><AppIcon name="check" :size="18" /></span>
+            <div class="badge-float absolute left-4 top-4 z-10 flex items-center gap-3 rounded-2xl bg-white/90 px-3.5 py-2.5 shadow-lift backdrop-blur sm:left-6 sm:top-6">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold-light to-[#D9A5AD] text-rosewood-900"><AppIcon name="check" :size="18" /></span>
               <span class="leading-tight">
                 <span class="block text-sm font-semibold text-charcoal">1,100+ verified vendors</span>
                 <span class="block text-[11px] text-charcoal-soft">Trusted by 18k couples</span>
@@ -130,7 +133,7 @@
             </div>
 
             <!-- slide thumbnails -->
-            <div class="absolute bottom-4 right-4 flex gap-2 sm:bottom-6 sm:right-6">
+            <div class="absolute bottom-4 right-4 z-10 flex gap-2 sm:bottom-6 sm:right-6">
               <button
                 v-for="(s, i) in slides"
                 :key="s.image"
@@ -157,24 +160,24 @@
               :class="{ 'is-active': i === main.index.value }"
               :aria-hidden="i !== main.index.value"
             >
-              <p class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-dark">
-                <span class="h-px w-8 bg-gradient-to-r from-gold to-[#4DFF00]" />
+              <p class="flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-dark">
+                <span class="h-px w-8 bg-gradient-to-r from-gold to-[#D9A5AD]" />
                 {{ s.eyebrow }}
               </p>
-              <h2 class="mt-4 font-serif text-[2.3rem] font-semibold leading-[1.05] text-charcoal sm:text-5xl lg:text-[2.1rem] xl:text-[2.55rem]">
+              <h2 class="mt-4 font-serif text-[2.3rem] font-semibold leading-[1.05] text-charcoal sm:text-5xl lg:text-[2.1rem] xl:text-[2.6rem]">
                 {{ s.title }}
                 <span class="block">
                   {{ s.titleB }} <span class="accent italic">{{ s.accent }}</span>{{ s.titleC }}
                 </span>
               </h2>
-              <p class="mt-4 line-clamp-3 max-w-lg text-[15px] leading-relaxed text-charcoal-soft lg:text-[14px] xl:text-[15px]">{{ s.text }}</p>
+              <p class="mt-4 line-clamp-3 max-w-lg text-[15px] leading-relaxed text-charcoal-soft lg:text-[13px] xl:text-[14px]">{{ s.text }}</p>
 
               <div class="mt-7 flex flex-wrap gap-3">
                 <component
                   :is="s.primary.to ? NuxtLink : 'button'"
                   :to="s.primary.to"
                   :type="s.primary.to ? undefined : 'button'"
-                  class="btn-gold btn-shine !min-h-[48px] !px-6 text-sm"
+                  class="btn-gold btn-shine !min-h-[44px] !px-5 text-[13px]"
                   :tabindex="i === main.index.value ? 0 : -1"
                   @click="s.primary.scroll && scrollTo(s.primary.scroll)"
                 >
@@ -185,7 +188,7 @@
                   :is="s.secondary.to ? NuxtLink : 'button'"
                   :to="s.secondary.to"
                   :type="s.secondary.to ? undefined : 'button'"
-                  class="btn-outline !min-h-[48px] !px-6 text-sm"
+                  class="btn-outline !min-h-[44px] !px-5 text-[13px]"
                   :tabindex="i === main.index.value ? 0 : -1"
                   @click="s.secondary.scroll && scrollTo(s.secondary.scroll)"
                 >
@@ -193,10 +196,10 @@
                 </component>
               </div>
 
-              <dl class="hero-stats mt-6 grid max-w-md grid-cols-3 gap-3 border-t border-rosewood/10 pt-5">
+              <dl class="hero-stats mt-5 grid max-w-md grid-cols-3 gap-3 border-t border-rosewood/10 pt-4">
                 <div v-for="st in s.stats || stats" :key="st.label">
                   <dt class="truncate text-[10px] uppercase tracking-[0.14em] text-charcoal-soft xl:text-[10.5px]">{{ st.label }}</dt>
-                  <dd class="mt-1 font-serif text-xl font-semibold text-rosewood xl:text-2xl">{{ st.value }}</dd>
+                  <dd class="mt-1 font-serif text-lg font-semibold text-rosewood xl:text-xl">{{ st.value }}</dd>
                 </div>
               </dl>
             </div>
@@ -217,7 +220,7 @@
                 @click="main.go(i)"
               >
                 <span
-                  class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-rosewood via-gold to-[#4DFF00]"
+                  class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-rosewood via-gold to-[#D9A5AD]"
                   :style="{ width: i < main.index.value ? '100%' : i === main.index.value ? `${main.progress.value * 100}%` : '0%' }"
                 />
               </button>
@@ -406,6 +409,34 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => main.stop())
+
+// ---- Docked search: follows the visitor once the hero search scrolls away ----
+const searchSlot = ref(null)
+const docked = ref(false)
+const slotH = ref(0)
+const dockTop = ref(82)
+let dockRaf = 0
+const checkDock = () => {
+  dockRaf = 0
+  const el = searchSlot.value
+  if (!el) return
+  const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 72
+  const r = el.getBoundingClientRect()
+  if (!docked.value) slotH.value = r.height
+  dockTop.value = Math.round(headerBottom + 10)
+  docked.value = r.bottom < headerBottom + 4
+}
+const onDockScroll = () => { if (!dockRaf) dockRaf = requestAnimationFrame(checkDock) }
+onMounted(() => {
+  window.addEventListener('scroll', onDockScroll, { passive: true })
+  window.addEventListener('resize', onDockScroll)
+  checkDock()
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onDockScroll)
+  window.removeEventListener('resize', onDockScroll)
+  if (dockRaf) cancelAnimationFrame(dockRaf)
+})
 </script>
 
 <style scoped>
@@ -426,12 +457,17 @@ onBeforeUnmount(() => main.stop())
 }
 
 /* ---- image slides: cross-fade + slow zoom ---- */
+/* new photo fades in on top; the previous one stays fully visible underneath until
+   the fade ends, so the frame colour never shows through (no washed-out tint) */
 .slide-img-wrap {
   opacity: 0;
-  transition: opacity 1.1s ease;
+  z-index: 0;
+  transition: opacity 0s linear 1.1s;
 }
 .slide-img-wrap.is-active {
   opacity: 1;
+  z-index: 1;
+  transition: opacity 1.1s ease;
 }
 .slide-img {
   transform: scale(1.14);
@@ -467,7 +503,7 @@ onBeforeUnmount(() => main.stop())
 }
 
 .accent {
-  background: linear-gradient(90deg, #0049f2, #00b8d9 60%, #2fcf00);
+  background: linear-gradient(90deg, #99675F, #B98278 60%, #A77C91);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -481,13 +517,13 @@ onBeforeUnmount(() => main.stop())
 /* ---- highlighted search (signed-in users) ---- */
 .search-shell {
   position: relative;
-  border-radius: 31px;
+  border-radius: 27px;
   transition: box-shadow 0.6s ease, transform 0.6s ease;
 }
 .search-shell.is-on {
   padding: 3px;
   isolation: isolate;
-  box-shadow: 0 0 0 6px rgba(0, 210, 230, 0.12), 0 24px 60px -18px rgba(0, 73, 242, 0.45);
+  box-shadow: 0 0 0 6px rgba(185, 130, 120, 0.12), 0 24px 60px -18px rgba(113, 52, 73, 0.45);
 }
 /* rotating brand-colour border */
 /* flowing brand-colour ring (clipped on its own so dropdowns can overflow) */
@@ -496,7 +532,7 @@ onBeforeUnmount(() => main.stop())
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(90deg, #0049f2, #00f2ff, #4dff00, #00f2ff, #0049f2, #00f2ff, #4dff00);
+  background: linear-gradient(90deg, #99675F, #F0DFC0, #D9A5AD, #F0DFC0, #99675F, #F0DFC0, #D9A5AD);
   background-size: 300% 100%;
   animation: border-flow 6s linear infinite;
 }
@@ -505,7 +541,7 @@ onBeforeUnmount(() => main.stop())
   position: absolute;
   inset: -6px;
   z-index: -1;
-  border-radius: 36px;
+  border-radius: 32px;
   background: inherit;
   background-size: inherit;
   animation: inherit;
@@ -525,11 +561,41 @@ onBeforeUnmount(() => main.stop())
   to { transform: rotate(360deg); }
 }
 @keyframes spot {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 210, 230, 0.12), 0 24px 60px -18px rgba(0, 73, 242, 0.45); }
-  50% { transform: scale(1.012); box-shadow: 0 0 0 14px rgba(0, 210, 230, 0.22), 0 30px 80px -14px rgba(0, 73, 242, 0.6); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(185, 130, 120, 0.12), 0 24px 60px -18px rgba(113, 52, 73, 0.45); }
+  50% { transform: scale(1.012); box-shadow: 0 0 0 14px rgba(185, 130, 120, 0.22), 0 30px 80px -14px rgba(113, 52, 73, 0.6); }
 }
 .greet-enter-active { transition: opacity 0.5s ease, transform 0.5s ease; }
 .greet-enter-from { opacity: 0; transform: translateY(8px); }
+
+/* ---- docked (sticky) search ---- */
+.search-dock.is-docked {
+  position: fixed;
+  left: 50%;
+  z-index: 45;
+  width: min(1040px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  animation: dock-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dock-in {
+  from { opacity: 0; transform: translate(-50%, -16px) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.is-docked .search-shell { border-radius: 25px; }
+.is-docked .search-shell.is-on { box-shadow: 0 0 0 5px rgba(185, 130, 120, 0.12), 0 18px 40px -14px rgba(64, 36, 51, 0.45); }
+.is-docked :deep(.search-panel) { padding: 6px; border-radius: 22px; }
+.is-docked :deep(.field) { min-height: 44px; }
+.is-docked :deep(.field-label) { display: none; }
+.is-docked :deep(.icon-tile) { height: 32px; width: 32px; border-radius: 10px; }
+.is-docked :deep(button[type='submit']) { min-height: 40px !important; }
+/* phones: one row – search box + button */
+@media (max-width: 767px) {
+  .is-docked :deep(.search-panel > .grid) { grid-template-columns: minmax(0, 1fr) auto; }
+  .is-docked :deep(.search-panel > .grid > .col-span-2) { grid-column: auto; }
+  .is-docked :deep(label[for='search-location']) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-dock.is-docked { animation: none; }
+}
 
 /* ---- falling rings ---- */
 .ring-fall {

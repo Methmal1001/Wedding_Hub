@@ -1,24 +1,15 @@
 <template>
-  <footer id="contact" class="relative scroll-mt-20 overflow-hidden bg-[#061540] text-white/70">
+  <footer id="contact" class="relative scroll-mt-20 overflow-hidden bg-[#402433] text-white/70">
     <div aria-hidden="true" class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-rosewood/30 blur-3xl" />
 
     <div class="container-site relative pt-16 sm:pt-20">
       <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.5fr_0.9fr_1.1fr] lg:gap-10">
         <!-- Brand -->
         <div>
-          <NuxtLink to="/" class="inline-block transition-opacity hover:opacity-85" aria-label="Wedding Hub by SLTMOBITEL – home">
-            <img
-              src="/images/wedding-hub-logo-white.png"
-              alt="Wedding Hub by SLTMOBITEL"
-              width="1200"
-              height="233"
-              loading="lazy"
-              class="h-auto w-[230px] sm:w-[260px]"
-            />
-          </NuxtLink>
+          <BrandLogo light size="lg" knockout="#402433" />
           <p class="mt-5 text-[11px] font-medium uppercase tracking-[0.28em] text-gold">Sri Lanka's No. 1 Wedding Website</p>
           <p class="mt-3 max-w-sm text-sm leading-relaxed">
-            Wedding Hub offers you hundreds of wedding vendors of all categories, enabling you to find the perfect
+            WeddingDirectory offers you hundreds of wedding vendors of all categories, enabling you to find the perfect
             match that will make your dream wedding a reality.
           </p>
           <div class="mt-6 flex flex-wrap gap-2.5">
@@ -27,7 +18,7 @@
               :key="s.name"
               href="#"
               class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-blush hover:bg-blush hover:text-rosewood-800"
-              :aria-label="`Wedding Hub on ${s.name}`"
+              :aria-label="`WeddingDirectory on ${s.name}`"
               :title="s.name"
               @click.prevent="comingSoon(`Our ${s.name} page`)"
             >
@@ -48,7 +39,7 @@
 
         <!-- Menu -->
         <div>
-          <h3 class="footer-title">Wedding Hub</h3>
+          <h3 class="footer-title">WeddingDirectory</h3>
           <ul class="mt-5 space-y-2.5 text-sm">
             <li v-for="l in menu" :key="l.label">
               <a :href="l.to || (l.target ? `#${l.target}` : '#')" class="footer-link" @click.prevent="follow(l)">{{ l.label }}</a>
@@ -95,7 +86,7 @@
       </div>
 
       <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-xs sm:flex-row">
-        <p>Copyright © 2026 Wedding Hub. All Rights Reserved.</p>
+        <p>Copyright © 2026 WeddingDirectory. All Rights Reserved.</p>
         <div class="flex gap-6">
           <a href="#" class="footer-link" @click.prevent="comingSoon('Our Privacy Policy')">Privacy Policy</a>
           <a href="#" class="footer-link" @click.prevent="comingSoon('Our Terms & Conditions')">Terms &amp; Conditions</a>
@@ -125,7 +116,7 @@ const socials = [
 const menu = [
   { label: 'Home', target: 'home' },
   { label: 'Vendor Catalog', to: '/catalog' },
-  { label: 'Blog', soon: 'The Wedding Hub blog' },
+  { label: 'Blog', soon: 'The WeddingDirectory blog' },
   { label: 'Wedding Ideas', target: 'inspiration' },
   { label: 'Advertise with us', to: '/list-your-business#advertising' },
   { label: 'List your business', to: '/list-your-business' },

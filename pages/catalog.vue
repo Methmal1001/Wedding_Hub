@@ -15,12 +15,12 @@
       <div class="sticky top-[72px] z-40 border-y border-rosewood/10 bg-ivory/95 shadow-sm backdrop-blur-md">
         <form class="container-site grid grid-cols-2 gap-2.5 py-3 sm:flex sm:gap-2.5" role="search" @submit.prevent="applySearch">
           <label class="relative col-span-2 sm:min-w-0 sm:flex-1">
-            <span class="sr-only">Search Wedding Hub services</span>
+            <span class="sr-only">Search WeddingDirectory services</span>
             <AppIcon name="search" :size="18" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-charcoal-soft" />
             <input
               v-model="draftQ"
               type="search"
-              placeholder="Search Wedding Hub services"
+              placeholder="Search WeddingDirectory services"
               class="h-12 w-full rounded-full border border-rosewood/15 bg-white pl-11 pr-4 text-[15px] text-charcoal shadow-sm outline-none transition placeholder:text-charcoal-soft/60 focus:border-rosewood/40 focus:ring-4 focus:ring-rosewood/10"
               @input="debouncedSearch"
             >
@@ -251,7 +251,7 @@ const syncPageSize = () => {
 }
 
 useSeoMeta({
-  title: () => activeCategory.value ? `${activeCategory.value.name} – Wedding Hub` : 'Catalog – Wedding Hub',
+  title: () => activeCategory.value ? `${activeCategory.value.name} – WeddingDirectory` : 'Catalog – WeddingDirectory',
   description: () => activeCategory.value
     ? `Browse ${activeCategory.value.name.toLowerCase()} wedding services and vendors across Sri Lanka.`
     : 'Browse wedding photographers, venues, bridal salons, florists, cakes and more across Sri Lanka.'

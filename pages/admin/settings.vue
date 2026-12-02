@@ -112,7 +112,7 @@
 import { ADMIN_ACCOUNT, DEMO_ACCOUNT } from '~/composables/useAuth'
 
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Settings – Wedding Hub Admin' })
+useHead({ title: 'Settings – WeddingDirectory Admin' })
 
 const auth = useAuth()
 const user = auth.user

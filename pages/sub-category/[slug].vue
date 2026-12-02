@@ -14,8 +14,8 @@
       />
 
       <!-- Toolbar: search within this service, location, sort -->
-      <section class="border-b border-rosewood/10 bg-gradient-to-b from-blush-light via-blush-light/60 to-ivory">
-        <form class="container-site flex flex-col gap-2.5 pb-1 pt-6 sm:flex-row" role="search" @submit.prevent="applySearch">
+      <section class="sticky top-[72px] z-40 border-y border-rosewood/10 bg-ivory/95 shadow-sm backdrop-blur-md">
+        <form class="container-site flex flex-col gap-2.5 py-3 sm:flex-row" role="search" @submit.prevent="applySearch">
           <label class="relative flex-1">
             <span class="sr-only">Search {{ sub }}</span>
             <AppIcon name="search" :size="18" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-charcoal-soft" />
@@ -44,8 +44,8 @@
             <AppIcon name="chevronDown" :size="15" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-charcoal-soft" />
           </label>
         </form>
-        <AppBreadcrumb :items="crumbs" />
       </section>
+      <AppBreadcrumb :items="crumbs" class="border-b border-rosewood/10" />
 
       <section class="container-site py-10 sm:py-12">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-12">
@@ -180,7 +180,7 @@
             <div class="mt-10 rounded-3xl bg-blush-light/60 p-6 ring-1 ring-rosewood/10 sm:p-8">
               <h3 class="font-serif text-2xl font-semibold">{{ sub }}</h3>
               <p class="mt-3 text-sm leading-relaxed text-charcoal-soft">
-                Looking for {{ sub.toLowerCase() }} for your wedding? Wedding Hub brings together {{ category.name.toLowerCase() }}
+                Looking for {{ sub.toLowerCase() }} for your wedding? WeddingDirectory brings together {{ category.name.toLowerCase() }}
                 professionals from across Sri Lanka in one place. Compare portfolios, locations and prices, save your
                 favourites, and contact vendors directly to plan a day that truly reflects the two of you.
               </p>
@@ -229,8 +229,8 @@ const crumbs = computed(() => [
 ])
 
 useSeoMeta({
-  title: () => `${sub.value} – ${category.value.name} – Wedding Hub`,
-  description: () => `Find ${sub.value} for your wedding in Sri Lanka. Compare vendors, locations and prices on Wedding Hub.`
+  title: () => `${sub.value} – ${category.value.name} – WeddingDirectory`,
+  description: () => `Find ${sub.value} for your wedding in Sri Lanka. Compare vendors, locations and prices on WeddingDirectory.`
 })
 
 const slides = computed(() => subSlides(category.value.key, sub.value))

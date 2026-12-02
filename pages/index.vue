@@ -26,8 +26,8 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Wedding Hub – Where Your Forever Begins',
-  ogTitle: 'Wedding Hub – Sri Lanka’s Premium Wedding Directory',
+  title: 'WeddingDirectory – Where Your Forever Begins',
+  ogTitle: 'WeddingDirectory – Sri Lanka’s Premium Wedding Directory',
   description:
     'Discover trusted wedding vendors, beautiful venues, photographers, bridal salons and inspiring wedding ideas across Sri Lanka.',
   ogDescription:

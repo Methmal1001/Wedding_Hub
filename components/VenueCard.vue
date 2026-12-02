@@ -9,7 +9,7 @@
       loading="lazy"
       class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
     >
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#03102E]/95 via-[#03102E]/35 to-transparent transition-opacity duration-500 group-hover:from-[#0A1F5C]/95" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#402433]/95 via-[#402433]/35 to-transparent transition-opacity duration-500 group-hover:from-[#572638]/95" />
 
     <!-- Top badges -->
     <div class="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
@@ -31,7 +31,7 @@
     <!-- Content -->
     <div class="p-5 text-white sm:p-7">
       <div class="flex items-center gap-2 text-sm">
-        <AppIcon name="star" :size="15" filled class="text-amber-400" />
+        <AppIcon name="star" :size="15" filled class="text-star" />
         <span class="font-semibold">{{ venue.rating.toFixed(1) }}</span>
         <span class="text-white/60">({{ venue.reviews }} reviews)</span>
       </div>
